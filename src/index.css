@@ -4,13 +4,9 @@
 
 :root {
   color-scheme: dark;
-  --bg-obsidian: #060608;
-  --bg-surface: #0c0c10;
-  --text-primary: #f4f4f5;
-  --text-muted: #a1a1aa;
-  --accent-amber: #fbbf24;
-  --accent-cyan: #22d3ee;
-  scrollbar-color: #3f3f46 #060608;
+  --bg-stark: #080a0f;
+  --accent-arc: #38bdf8;
+  scrollbar-color: #1e293b #080a0f;
 }
 
 @supports not (scrollbar-color: auto) {
@@ -18,26 +14,17 @@
     width: 10px;
   }
   html::-webkit-scrollbar-track {
-    background: #060608;
+    background: #080a0f;
   }
   html::-webkit-scrollbar-thumb {
-    background: #3f3f46;
+    background: #1e293b;
     border-radius: 9999px;
   }
 }
 
 html {
   scroll-behavior: smooth;
-  accent-color: var(--accent-amber);
-}
-
-/* Hide default cursor only on fine-pointer desktop when custom cursor is active */
-@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  body.has-custom-cursor,
-  body.has-custom-cursor a,
-  body.has-custom-cursor button {
-    cursor: none;
-  }
+  accent-color: var(--accent-arc);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -46,21 +33,19 @@ html {
   }
 }
 
-/* Accessible focus ring */
 :where(a:any-link, button, [tabindex]):focus-visible {
-  outline: 2px solid var(--accent-amber);
+  outline: 2px solid var(--accent-arc);
   outline-offset: 3px;
 }
 
-/* Skip link */
 .skip-link {
   position: fixed;
   top: -100%;
   left: 1rem;
   z-index: 100;
   padding: 0.625rem 1rem;
-  background: var(--accent-amber);
-  color: #060608;
+  background: var(--accent-arc);
+  color: #080a0f;
   font-weight: 600;
   border-radius: 0.5rem;
   transition: top 0.15s ease;
@@ -70,113 +55,105 @@ html {
   top: 1rem;
 }
 
-/* Editorial radial glow + subtle grid */
-.obsidian-atmosphere {
+/* Clean ambient Stark glow (no noisy grid) */
+.stark-ambient-bg {
+  background-color: #080a0f;
   background-image:
-    radial-gradient(ellipse 70% 50% at 20% 0%, rgba(251, 191, 36, 0.11), transparent 60%),
-    radial-gradient(ellipse 60% 45% at 85% 15%, rgba(34, 211, 238, 0.08), transparent 55%);
+    radial-gradient(ellipse 60% 45% at 78% 12%, rgba(56, 189, 248, 0.1), transparent 60%),
+    radial-gradient(ellipse 50% 38% at 14% 8%, rgba(239, 68, 68, 0.08), transparent 58%);
 }
 
-/* Scroll-triggered reveal states */
+/* Scroll-triggered reveal */
 .scroll-reveal {
   opacity: 1;
-  transform: translateY(0) scale(1);
+  transform: translateY(0);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .scroll-reveal {
     opacity: 0;
-    transform: translateY(28px) scale(0.985);
+    transform: translateY(18px);
     transition:
-      opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
-      transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+      opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .scroll-reveal.is-visible {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 
-  .ambient-pulse {
-    animation: subtlePulse 5s ease-in-out infinite;
+  .hud-spin-slow {
+    animation: hudSpin 36s linear infinite;
+    transform-origin: center;
   }
 
-  .marquee-track {
-    animation: marqueeScroll 28s linear infinite;
+  .hud-spin-reverse {
+    animation: hudSpinReverse 24s linear infinite;
+    transform-origin: center;
+  }
+
+  .arc-pulse {
+    animation: arcPulse 4.5s ease-in-out infinite;
   }
 }
 
-@keyframes subtlePulse {
+@keyframes hudSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hudSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes arcPulse {
   0%, 100% {
-    opacity: 0.55;
+    opacity: 0.72;
     transform: scale(1);
   }
   50% {
     opacity: 1;
-    transform: scale(1.15);
+    transform: scale(1.04);
   }
 }
 
-@keyframes marqueeScroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-/* Spotlight card hover effect */
-.spotlight-card {
-  position: relative;
-  overflow: hidden;
-}
-
-.spotlight-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-    rgba(251, 191, 36, 0.09),
-    transparent 65%
-  );
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
-}
-
-.spotlight-card:hover::before {
-  opacity: 1;
-}
-
-/* Native <dialog> modal animations */
+/* Native <dialog> modal */
 dialog.project-dialog {
   margin: auto;
-  max-width: min(46rem, calc(100vw - 2rem));
+  max-width: min(42rem, calc(100vw - 2rem));
   width: 100%;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(148, 163, 184, 0.16);
   border-radius: 1rem;
-  background: #0c0c10;
-  color: #f4f4f5;
+  background: #0f131c;
+  color: #f8fafc;
   padding: 0;
-  box-shadow: 0 30px 80px -15px rgba(0, 0, 0, 0.9);
+  box-shadow: 0 30px 80px -15px rgba(0, 0, 0, 0.85);
 }
 
 dialog.project-dialog::backdrop {
-  background: rgba(4, 4, 7, 0.8);
+  background: rgba(4, 6, 12, 0.8);
   backdrop-filter: blur(8px);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   dialog.project-dialog {
     opacity: 0;
-    transform: translateY(14px) scale(0.97);
+    transform: translateY(12px) scale(0.98);
     transition:
-      opacity 0.22s ease-out,
-      transform 0.22s ease-out,
-      display 0.22s allow-discrete,
-      overlay 0.22s allow-discrete;
+      opacity 0.2s ease-out,
+      transform 0.2s ease-out,
+      display 0.2s allow-discrete,
+      overlay 0.2s allow-discrete;
   }
 
   dialog.project-dialog[open] {
@@ -187,7 +164,7 @@ dialog.project-dialog::backdrop {
   @starting-style {
     dialog.project-dialog[open] {
       opacity: 0;
-      transform: translateY(14px) scale(0.97);
+      transform: translateY(12px) scale(0.98);
     }
   }
 }

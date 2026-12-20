@@ -21,9 +21,9 @@ export const PROFILE = {
   institution: 'Newton School of Technology, Bengaluru',
   location: 'Bengaluru, India',
   tagline:
-    'CS & AI undergraduate building full-stack systems, open-source tools, and quantitative research.',
+    'Building full-stack systems, open-source tools, and quantitative research.',
   about:
-    "I'm Harsh Nahar, a B.Tech Computer Science & AI undergraduate at Newton School of Technology, Bengaluru. I build practical software systems—from cryptographic audit platforms to agent-native web apps—contribute to open-source projects, and explore quantitative research with WorldQuant.",
+    'B.Tech CS & AI undergraduate at Newton School of Technology, Bengaluru — building practical software, contributing to open source, and exploring WorldQuant BRAIN.',
   email: 'harshnahar2607@gmail.com',
   githubUrl: 'https://github.com/harshnahar07hmn',
   linkedinUrl: 'https://www.linkedin.com/in/harsh-nahar-42b531412/',
