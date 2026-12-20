@@ -4,13 +4,13 @@
 
 :root {
   color-scheme: dark;
-  --bg-obsidian: #070709;
-  --bg-surface: #111117;
+  --bg-obsidian: #060608;
+  --bg-surface: #0c0c10;
   --text-primary: #f4f4f5;
   --text-muted: #a1a1aa;
   --accent-amber: #fbbf24;
   --accent-cyan: #22d3ee;
-  scrollbar-color: #3f3f46 #09090b;
+  scrollbar-color: #3f3f46 #060608;
 }
 
 @supports not (scrollbar-color: auto) {
@@ -18,7 +18,7 @@
     width: 10px;
   }
   html::-webkit-scrollbar-track {
-    background: #09090b;
+    background: #060608;
   }
   html::-webkit-scrollbar-thumb {
     background: #3f3f46;
@@ -31,13 +31,22 @@ html {
   accent-color: var(--accent-amber);
 }
 
+/* Hide default cursor only on fine-pointer desktop when custom cursor is active */
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button {
+    cursor: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 }
 
-/* High-contrast accessible focus ring */
+/* Accessible focus ring */
 :where(a:any-link, button, [tabindex]):focus-visible {
   outline: 2px solid var(--accent-amber);
   outline-offset: 3px;
@@ -51,7 +60,7 @@ html {
   z-index: 100;
   padding: 0.625rem 1rem;
   background: var(--accent-amber);
-  color: #09090b;
+  color: #060608;
   font-weight: 600;
   border-radius: 0.5rem;
   transition: top 0.15s ease;
@@ -61,79 +70,113 @@ html {
   top: 1rem;
 }
 
-/* Subtle architectural dot/grid backdrop */
-.obsidian-grid {
+/* Editorial radial glow + subtle grid */
+.obsidian-atmosphere {
   background-image:
-    radial-gradient(circle at 18% 12%, rgba(251, 191, 36, 0.08), transparent 38%),
-    radial-gradient(circle at 82% 22%, rgba(34, 211, 238, 0.06), transparent 36%),
-    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px;
+    radial-gradient(ellipse 70% 50% at 20% 0%, rgba(251, 191, 36, 0.11), transparent 60%),
+    radial-gradient(ellipse 60% 45% at 85% 15%, rgba(34, 211, 238, 0.08), transparent 55%);
 }
 
-/* Scroll reveal (opt-in motion only) */
-.reveal-up {
+/* Scroll-triggered reveal states */
+.scroll-reveal {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .reveal-up {
-    animation: fadeSlideUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(28px) scale(0.985);
+    transition:
+      opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .scroll-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 
   .ambient-pulse {
-    animation: subtlePulse 6s ease-in-out infinite;
+    animation: subtlePulse 5s ease-in-out infinite;
   }
-}
 
-@keyframes fadeSlideUp {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  .marquee-track {
+    animation: marqueeScroll 28s linear infinite;
   }
 }
 
 @keyframes subtlePulse {
   0%, 100% {
-    opacity: 0.65;
+    opacity: 0.55;
+    transform: scale(1);
   }
   50% {
     opacity: 1;
+    transform: scale(1.15);
   }
 }
 
-/* Native <dialog> entry/exit animation */
+@keyframes marqueeScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Spotlight card hover effect */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(251, 191, 36, 0.09),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+/* Native <dialog> modal animations */
 dialog.project-dialog {
   margin: auto;
   max-width: min(46rem, calc(100vw - 2rem));
   width: 100%;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 1rem;
-  background: #0e0e13;
+  background: #0c0c10;
   color: #f4f4f5;
   padding: 0;
-  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.85);
+  box-shadow: 0 30px 80px -15px rgba(0, 0, 0, 0.9);
 }
 
 dialog.project-dialog::backdrop {
-  background: rgba(5, 5, 8, 0.78);
-  backdrop-filter: blur(6px);
+  background: rgba(4, 4, 7, 0.8);
+  backdrop-filter: blur(8px);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   dialog.project-dialog {
     opacity: 0;
-    transform: translateY(12px) scale(0.98);
+    transform: translateY(14px) scale(0.97);
     transition:
-      opacity 0.2s ease-out,
-      transform 0.2s ease-out,
-      display 0.2s allow-discrete,
-      overlay 0.2s allow-discrete;
+      opacity 0.22s ease-out,
+      transform 0.22s ease-out,
+      display 0.22s allow-discrete,
+      overlay 0.22s allow-discrete;
   }
 
   dialog.project-dialog[open] {
@@ -144,7 +187,7 @@ dialog.project-dialog::backdrop {
   @starting-style {
     dialog.project-dialog[open] {
       opacity: 0;
-      transform: translateY(12px) scale(0.98);
+      transform: translateY(14px) scale(0.97);
     }
   }
 }

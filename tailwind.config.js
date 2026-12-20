@@ -4,17 +4,17 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
-        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+        sans: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       colors: {
         obsidian: {
-          950: '#070709',
-          900: '#0B0B0F',
-          850: '#111117',
-          800: '#181820',
-          700: '#24242F',
+          950: '#060608',
+          900: '#0C0C10',
+          850: '#121218',
+          800: '#191922',
+          700: '#262633',
         },
         amberaccent: {
           400: '#FBBF24',
