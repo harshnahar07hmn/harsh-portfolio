@@ -5,7 +5,7 @@
 **B.Tech CS & AI @ Newton School of Technology, Bengaluru**
 Building full-stack & agentic web systems, contributing to open source, and exploring quantitative research with WorldQuant.
 
-- **Portfolio:** *(Add your live Vercel URL after deploying)*
+- **Portfolio:** [harsh-portfolio-eight-lemon.vercel.app](https://harsh-portfolio-eight-lemon.vercel.app/)
 - **LinkedIn:** [linkedin.com/in/harsh-nahar-42b531412](https://www.linkedin.com/in/harsh-nahar-42b531412/)
 - **Email:** [harshnahar2607@gmail.com](mailto:harshnahar2607@gmail.com)
 

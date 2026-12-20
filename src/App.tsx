@@ -52,7 +52,6 @@ export function App() {
 
   return (
     <div className="relative flex min-h-screen flex-col crimson-white-fade text-ink-900">
-      {/* Subtle paper-grain texture across the whole viewport */}
       <div aria-hidden="true" className="paper-grain pointer-events-none fixed inset-0 z-0" />
 
       <a href="#main-content" className="skip-link">
@@ -60,17 +59,17 @@ export function App() {
       </a>
 
       {/* Minimalist Top Bar */}
-      <header className="sticky top-0 z-30 border-b border-crimson-600/10 bg-alabaster-50/80 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-crimson-600/10 bg-alabaster-50/85 backdrop-blur-md">
         <div className="mx-auto flex w-full max-w-5xl items-center justify-between px-6 py-5">
           <button
             type="button"
             onClick={() => navigate('/')}
-            className="font-serif text-2xl font-semibold tracking-tight text-ink-900 transition-colors hover:text-crimson-600"
+            className="pop-interactive rounded-md px-1 font-serif text-2xl font-semibold tracking-tight text-ink-900 hover:text-crimson-600"
           >
             Harsh<span className="text-crimson-600">.</span>
           </button>
 
-          <nav aria-label="Primary" className="flex items-center gap-6 text-sm font-medium">
+          <nav aria-label="Primary" className="flex items-center gap-4 text-sm font-medium sm:gap-6">
             {navItems.map((item) => {
               const isActive = route === item.path;
               return (
@@ -79,11 +78,11 @@ export function App() {
                   type="button"
                   onClick={() => navigate(item.path)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={
+                  className={`pop-interactive rounded-full px-3 py-1 ${
                     isActive
-                      ? 'border-b border-crimson-600 pb-0.5 text-crimson-700'
-                      : 'text-ink-600 transition-colors hover:text-ink-900'
-                  }
+                      ? 'bg-crimson-600/10 text-crimson-700'
+                      : 'text-ink-600 hover:bg-white/70 hover:text-ink-900'
+                  }`}
                 >
                   {item.label}
                 </button>
@@ -93,9 +92,8 @@ export function App() {
         </div>
       </header>
 
-      {/* Main Page Content */}
       <main id="main-content" tabIndex={-1} className="relative z-10 flex-1">
-        {/* HOME PAGE */}
+        {/* PAGE 1: HOME */}
         {route === '/' && (
           <div key="home" className="page-enter mx-auto max-w-5xl px-6 py-16 sm:py-24">
             <div className="max-w-3xl">
@@ -115,11 +113,11 @@ export function App() {
                 I&apos;m an undergraduate at Newton School of Technology focused on building practical full-stack applications, tamper-evident security architectures, and exploring systematic alpha research with WorldQuant.
               </p>
 
-              <div className="mt-9 flex flex-wrap items-center gap-5">
+              <div className="mt-9 flex flex-wrap items-center gap-4">
                 <button
                   type="button"
                   onClick={() => navigate('/projects')}
-                  className="inline-flex items-center gap-2 rounded-full bg-crimson-600 px-6 py-3 text-sm font-medium text-alabaster-50 transition-all hover:-translate-y-0.5 hover:bg-crimson-700"
+                  className="pop-interactive inline-flex items-center gap-2 rounded-full bg-crimson-600 px-6 py-3 text-sm font-medium text-alabaster-50 hover:bg-crimson-700"
                 >
                   View Selected Projects
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -127,14 +125,14 @@ export function App() {
                 <button
                   type="button"
                   onClick={() => navigate('/about')}
-                  className="border-b border-ink-900/25 pb-1 text-sm font-medium text-ink-900 transition-colors hover:border-crimson-600 hover:text-crimson-600"
+                  className="pop-interactive rounded-full border border-ink-900/15 bg-white/75 px-6 py-3 text-sm font-medium text-ink-900 hover:border-crimson-600 hover:text-crimson-600"
                 >
-                  Read About Me
+                  About Me
                 </button>
               </div>
             </div>
 
-            {/* Minimalist Featured Index */}
+            {/* Recent Work Index */}
             <div className="mt-20 border-t border-crimson-600/15 pt-10">
               <div className="flex items-center justify-between">
                 <span className="font-mono text-xs uppercase tracking-widest text-ink-400">
@@ -143,7 +141,7 @@ export function App() {
                 <button
                   type="button"
                   onClick={() => navigate('/projects')}
-                  className="text-xs font-medium text-crimson-600 hover:underline"
+                  className="pop-interactive rounded-full px-3 py-1 text-xs font-medium text-crimson-600 hover:bg-crimson-600/10"
                 >
                   All Projects →
                 </button>
@@ -168,7 +166,7 @@ export function App() {
                     <button
                       type="button"
                       onClick={() => setSelectedProject(project)}
-                      className="self-start text-sm font-medium text-ink-900 transition-colors hover:text-crimson-600 sm:self-center"
+                      className="pop-interactive self-start rounded-full border border-ink-900/15 bg-white/80 px-4 py-1.5 text-sm font-medium text-ink-900 hover:border-crimson-600 hover:text-crimson-600 sm:self-center"
                     >
                       Inspect ↗
                     </button>
@@ -179,7 +177,7 @@ export function App() {
           </div>
         )}
 
-        {/* ABOUT PAGE */}
+        {/* PAGE 2: ABOUT */}
         {route === '/about' && (
           <div key="about" className="page-enter mx-auto max-w-5xl px-6 py-16 sm:py-20">
             <span className="font-mono text-xs uppercase tracking-[0.22em] text-crimson-600">
@@ -191,9 +189,7 @@ export function App() {
 
             <div className="mt-10 grid gap-10 border-t border-crimson-600/15 pt-10 lg:grid-cols-12">
               <div className="space-y-5 text-base leading-relaxed text-ink-600 lg:col-span-7">
-                <p>
-                  {PROFILE.about}
-                </p>
+                <p>{PROFILE.about}</p>
                 <p>
                   Across hackathons and independent systems work, I gravitate toward projects where correctness matters—whether that means forward-chaining SHA-256 audit logs in TRACELOCK, wiring structured browser tool-calls in WebMCP, or inspecting OS &amp; network internals in Python.
                 </p>
@@ -215,11 +211,11 @@ export function App() {
               </div>
             </div>
 
-            <div className="mt-16 grid gap-6 md:grid-cols-3">
+            <div className="mt-14 grid gap-6 md:grid-cols-3">
               {CAPABILITIES.map((cap) => (
                 <div
                   key={cap.label}
-                  className="rounded-xl border border-crimson-600/10 bg-white/60 p-6 backdrop-blur-sm"
+                  className="pop-interactive rounded-xl border border-crimson-600/10 bg-white/70 p-6 backdrop-blur-sm hover:border-crimson-600/35"
                 >
                   <div className="font-mono text-xs text-crimson-600">{cap.label}</div>
                   <h2 className="mt-2 font-serif text-2xl font-semibold text-ink-900">
@@ -242,7 +238,7 @@ export function App() {
           </div>
         )}
 
-        {/* PROJECTS PAGE */}
+        {/* PAGE 3: PROJECTS */}
         {route === '/projects' && (
           <div key="projects" className="page-enter mx-auto max-w-5xl px-6 py-16 sm:py-20">
             <span className="font-mono text-xs uppercase tracking-[0.22em] text-crimson-600">
@@ -259,7 +255,7 @@ export function App() {
               {PROJECTS.map((project) => (
                 <article
                   key={project.id}
-                  className="rounded-2xl border border-crimson-600/15 bg-white/65 p-7 backdrop-blur-sm transition-all duration-300 hover:border-crimson-600/40 sm:p-9"
+                  className="rounded-2xl border border-crimson-600/15 bg-white/70 p-7 backdrop-blur-sm transition-colors hover:border-crimson-600/40 sm:p-9"
                 >
                   <div className="flex flex-col justify-between gap-6 md:flex-row md:items-start">
                     <div className="max-w-2xl">
@@ -300,7 +296,7 @@ export function App() {
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-full bg-crimson-600 px-5 py-2.5 text-sm font-medium text-alabaster-50 transition-colors hover:bg-crimson-700"
+                          className="pop-interactive inline-flex items-center gap-1.5 rounded-full bg-crimson-600 px-5 py-2.5 text-sm font-medium text-alabaster-50 hover:bg-crimson-700"
                         >
                           Live Demo
                           <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -312,7 +308,7 @@ export function App() {
                           href={project.githubUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-full border border-ink-900/15 bg-alabaster-50 px-5 py-2.5 text-sm font-medium text-ink-900 transition-colors hover:border-crimson-600 hover:text-crimson-600"
+                          className="pop-interactive inline-flex items-center gap-1.5 rounded-full border border-ink-900/15 bg-alabaster-50 px-5 py-2.5 text-sm font-medium text-ink-900 hover:border-crimson-600 hover:text-crimson-600"
                         >
                           <Github className="h-4 w-4" aria-hidden="true" />
                           GitHub
@@ -322,7 +318,7 @@ export function App() {
                       <button
                         type="button"
                         onClick={() => setSelectedProject(project)}
-                        className="border-b border-ink-900/25 pb-0.5 text-sm font-medium text-ink-600 transition-colors hover:border-crimson-600 hover:text-crimson-600"
+                        className="pop-interactive rounded-full border border-ink-900/15 bg-white px-4 py-2 text-sm font-medium text-ink-700 hover:border-crimson-600 hover:text-crimson-600"
                       >
                         Architecture Details
                       </button>
@@ -334,7 +330,7 @@ export function App() {
           </div>
         )}
 
-        {/* CONTACT PAGE */}
+        {/* PAGE 4: CONTACT */}
         {route === '/contact' && (
           <div key="contact" className="page-enter mx-auto max-w-5xl px-6 py-16 sm:py-24">
             <span className="font-mono text-xs uppercase tracking-[0.22em] text-crimson-600">
@@ -348,7 +344,7 @@ export function App() {
             </p>
 
             <div className="mt-10 grid gap-6 sm:grid-cols-2">
-              <div className="rounded-2xl border border-crimson-600/15 bg-white/65 p-7 backdrop-blur-sm">
+              <div className="rounded-2xl border border-crimson-600/15 bg-white/70 p-7 backdrop-blur-sm">
                 <div className="font-mono text-xs uppercase tracking-wider text-ink-400">
                   Direct Email
                 </div>
@@ -358,7 +354,7 @@ export function App() {
                 <div className="mt-5 flex flex-wrap gap-3">
                   <a
                     href={`mailto:${PROFILE.email}`}
-                    className="inline-flex items-center gap-2 rounded-full bg-crimson-600 px-5 py-2.5 text-sm font-medium text-alabaster-50 transition-colors hover:bg-crimson-700"
+                    className="pop-interactive inline-flex items-center gap-2 rounded-full bg-crimson-600 px-5 py-2.5 text-sm font-medium text-alabaster-50 hover:bg-crimson-700"
                   >
                     <Mail className="h-4 w-4" aria-hidden="true" />
                     Send Email
@@ -366,7 +362,7 @@ export function App() {
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="inline-flex items-center gap-2 rounded-full border border-ink-900/15 bg-alabaster-50 px-4 py-2.5 text-sm font-medium text-ink-900 transition-colors hover:border-crimson-600"
+                    className="pop-interactive inline-flex items-center gap-2 rounded-full border border-ink-900/15 bg-alabaster-50 px-4 py-2.5 text-sm font-medium text-ink-900 hover:border-crimson-600"
                   >
                     {copiedEmail ? (
                       <>
@@ -383,7 +379,7 @@ export function App() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-crimson-600/15 bg-white/65 p-7 backdrop-blur-sm">
+              <div className="rounded-2xl border border-crimson-600/15 bg-white/70 p-7 backdrop-blur-sm">
                 <div className="font-mono text-xs uppercase tracking-wider text-ink-400">
                   Profiles
                 </div>
@@ -392,7 +388,7 @@ export function App() {
                     href={PROFILE.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between rounded-xl border border-ink-900/10 bg-alabaster-50 px-4 py-3 text-sm font-medium text-ink-900 transition-colors hover:border-crimson-600 hover:text-crimson-600"
+                    className="pop-interactive flex items-center justify-between rounded-xl border border-ink-900/10 bg-alabaster-50 px-4 py-3 text-sm font-medium text-ink-900 hover:border-crimson-600 hover:text-crimson-600"
                   >
                     <span className="flex items-center gap-2.5">
                       <Github className="h-4 w-4" aria-hidden="true" />
@@ -404,7 +400,7 @@ export function App() {
                     href={PROFILE.linkedinUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between rounded-xl border border-ink-900/10 bg-alabaster-50 px-4 py-3 text-sm font-medium text-ink-900 transition-colors hover:border-crimson-600 hover:text-crimson-600"
+                    className="pop-interactive flex items-center justify-between rounded-xl border border-ink-900/10 bg-alabaster-50 px-4 py-3 text-sm font-medium text-ink-900 hover:border-crimson-600 hover:text-crimson-600"
                   >
                     <span className="flex items-center gap-2.5">
                       <Linkedin className="h-4 w-4" aria-hidden="true" />
@@ -423,12 +419,12 @@ export function App() {
       <footer className="relative z-10 border-t border-crimson-600/10 py-8">
         <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-6 text-xs text-ink-400 sm:flex-row">
           <span className="font-mono">© 2026 {PROFILE.name} · Bengaluru</span>
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-4">
             <a
               href={PROFILE.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors hover:text-crimson-600"
+              className="pop-interactive rounded-full px-2.5 py-1 hover:text-crimson-600"
             >
               GitHub
             </a>
@@ -436,13 +432,13 @@ export function App() {
               href={PROFILE.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors hover:text-crimson-600"
+              className="pop-interactive rounded-full px-2.5 py-1 hover:text-crimson-600"
             >
               LinkedIn
             </a>
             <a
               href={`mailto:${PROFILE.email}`}
-              className="transition-colors hover:text-crimson-600"
+              className="pop-interactive rounded-full px-2.5 py-1 hover:text-crimson-600"
             >
               Email
             </a>

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Harsh Nahar — Resume</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 0.55in 0.6in;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        color: #18181b;
+        background: #ffffff;
+        margin: 0;
+        padding: 32px;
+        line-height: 1.42;
+        font-size: 13.5px;
+      }
+      .page {
+        max-width: 780px;
+        margin: 0 auto;
+      }
+      header {
+        border-bottom: 2px solid #18181b;
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 26px;
+        letter-spacing: -0.02em;
+      }
+      .contact {
+        margin-top: 4px;
+        font-size: 12.5px;
+        color: #3f3f46;
+      }
+      .contact a {
+        color: #b02e28;
+        text-decoration: none;
+      }
+      h2 {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #b02e28;
+        border-bottom: 1px solid #e4e4e7;
+        padding-bottom: 3px;
+        margin: 14px 0 8px;
+      }
+      .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+      }
+      .title {
+        font-weight: 700;
+        font-size: 14px;
+      }
+      .meta {
+        font-size: 12px;
+        color: #52525b;
+      }
+      .sub {
+        font-style: italic;
+        font-size: 12.5px;
+        color: #3f3f46;
+        margin-top: 1px;
+      }
+      ul {
+        margin: 5px 0 10px 18px;
+        padding: 0;
+      }
+      li {
+        margin-bottom: 3px;
+      }
+      .skills p {
+        margin: 3px 0;
+      }
+      @media print {
+        body {
+          padding: 0;
+        }
+        .no-print {
+          display: none;
+        }
+      }
+      .print-bar {
+        max-width: 780px;
+        margin: 0 auto 16px;
+        padding: 8px 12px;
+        background: #faf8f5;
+        border: 1px solid #e4e4e7;
+        border-radius: 6px;
+        font-size: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .print-btn {
+        background: #b02e28;
+        color: #fff;
+        border: none;
+        padding: 6px 12px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="print-bar no-print">
+      <span>Press <strong>Cmd + P</strong> (or click Print) → Save as PDF (1-page A4)</span>
+      <button class="print-btn" onclick="window.print()">Save / Print PDF</button>
+    </div>
+
+    <div class="page">
+      <header>
+        <h1>Harsh Nahar</h1>
+        <div class="contact">
+          Bengaluru, India ·
+          <a href="mailto:harshnahar2607@gmail.com">harshnahar2607@gmail.com</a> ·
+          <a href="https://harsh-portfolio-eight-lemon.vercel.app/">Portfolio</a> ·
+          <a href="https://github.com/harshnahar07hmn">github.com/harshnahar07hmn</a> ·
+          <a href="https://www.linkedin.com/in/harsh-nahar-42b531412/">LinkedIn</a>
+        </div>
+      </header>
+
+      <section>
+        <h2>Education</h2>
+        <div class="row">
+          <span class="title">Newton School of Technology, Bengaluru</span>
+          <span class="meta">Bengaluru, India</span>
+        </div>
+        <div class="row">
+          <span class="sub">Bachelor of Technology (B.Tech) in Computer Science &amp; Artificial Intelligence</span>
+          <span class="meta">Undergraduate</span>
+        </div>
+      </section>
+
+      <section class="skills">
+        <h2>Technical Skills</h2>
+        <p><strong>Languages:</strong> TypeScript, JavaScript, Python 3, HTML5, CSS3, Shell</p>
+        <p><strong>Frameworks &amp; Libraries:</strong> React 19, Next.js 15, Tailwind CSS, Zustand, OpenAI SDK</p>
+        <p><strong>Systems &amp; Tools:</strong> Git &amp; GitHub, Vercel, SubtleCrypto / SHA-256, RFC 8785, macOS/Linux CLI</p>
+        <p><strong>Focus Areas:</strong> Full-Stack Engineering, Agentic Web (WebMCP), Open Source, Quantitative Research (WorldQuant BRAIN)</p>
+      </section>
+
+      <section>
+        <h2>Selected Projects</h2>
+
+        <div class="row">
+          <span class="title">TRACELOCK — Evidence Integrity &amp; Tamper-Evident Platform</span>
+          <span class="meta"><a href="https://trace-lock.vercel.app/">trace-lock.vercel.app</a></span>
+        </div>
+        <div class="sub">React, TypeScript, SubtleCrypto (SHA-256), RFC 8785, Quai Testnet, Tailwind CSS · Team Hackathon Build</div>
+        <ul>
+          <li>Engineered a tamper-evident audit log and network telemetry simulation platform that canonicalizes events with RFC 8785 and forward-chains SHA-256 digests for cryptographic non-repudiation.</li>
+          <li>Built a 7-step Interactive Forensic Demo Lab, Live Event Ingress Dispatcher, and real-time SubtleCrypto SHA-256 Scratchpad demonstrating immediate hash-divergence detection and WORM vault recovery.</li>
+        </ul>
+
+        <div class="row">
+          <span class="title">Mock Interview Coach — OpenAI WebMCP Challenge</span>
+          <span class="meta"><a href="https://github.com/harshnahar07hmn/OpenAI-WebMCP">github.com/harshnahar07hmn/OpenAI-WebMCP</a></span>
+        </div>
+        <div class="sub">Next.js 15, React 19, TypeScript, OpenAI SDK, Zustand, Tailwind CSS · Team Build</div>
+        <ul>
+          <li>Built an agent-native mock interview web application exposing 9 structured WebMCP browser tools so AI agents drive interactive interview phases directly inside the page UI.</li>
+          <li>Implemented a Promise-based <code>answerBridge</code> for asynchronous candidate submissions alongside OpenAI API evaluation routes and a deterministic offline rubric fallback.</li>
+        </ul>
+
+        <div class="row">
+          <span class="title">The Digital Detective — Systems &amp; Networking Suite</span>
+          <span class="meta"><a href="https://github.com/harshnahar07hmn/digital-detective-8419">github.com/harshnahar07hmn/digital-detective-8419</a></span>
+        </div>
+        <div class="sub">Python 3, macOS Terminal, Git &amp; GitHub, DNS/Networking · Sole Author</div>
+        <ul>
+          <li>Authored a 9-mission systems repository covering OS process inspection (PIDs, <code>rwx</code> permissions), CLI pipelines, DNS/packet diagnostics, and structured Git branching workflows.</li>
+          <li>Developed a Python 3 CLI base-conversion utility translating decimal integers into binary and hexadecimal representations.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Open Source &amp; Quantitative Exploration</h2>
+        <ul>
+          <li><strong>Open Source Contributions:</strong> Contributed to community repositories including <code>TheAlgorithms-JavaScript</code>, <code>our-dev-wall</code>, and <code>OpenAI-WebMCP</code> using structured Git/PR workflows.</li>
+          <li><strong>Quantitative Research:</strong> Actively exploring systematic alpha modeling and quantitative finance concepts with WorldQuant BRAIN alongside core CS &amp; AI coursework.</li>
+        </ul>
+      </section>
+    </div>
+  </body>
+</html>

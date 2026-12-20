@@ -69,6 +69,27 @@ html {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
 }
 
+/* Spring hover pop-up for all clickable links & buttons */
+.pop-interactive {
+  transition:
+    transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.22s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pop-interactive:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 10px 24px -8px rgba(200, 62, 55, 0.22);
+  }
+
+  .pop-interactive:active {
+    transform: translateY(-1px) scale(0.99);
+  }
+}
+
 /* Page transition animation */
 .page-enter {
   opacity: 1;
