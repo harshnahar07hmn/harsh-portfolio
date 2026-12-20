@@ -1,37 +1,39 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { ArrowRight, ArrowUpRight, Check, Copy, Github, Linkedin, Mail } from 'lucide-react';
 import { CAPABILITIES, PROFILE, PROJECTS, type ProjectItem } from './data/portfolioData';
 import { ProjectModal } from './components/ProjectModal';
+import { useReveal } from './hooks/useReveal';
 
-type PageRoute = '/' | '/about' | '/projects' | '/contact';
+type SectionId = 'home' | 'about' | 'projects' | 'contact';
 
-function normalizeRoute(pathname: string): PageRoute {
-  if (pathname === '/about' || pathname === '/projects' || pathname === '/contact') {
-    return pathname;
-  }
-  return '/';
+function RevealBlock({ children, className = '' }: { children: ReactNode; className?: string }) {
+  const { ref, isVisible } = useReveal<HTMLDivElement>();
+  return (
+    <div ref={ref} className={`page-enter transition-opacity duration-500 ${isVisible ? 'opacity-100' : 'opacity-95'} ${className}`}>
+      {children}
+    </div>
+  );
 }
 
 export function App() {
-  const [route, setRoute] = useState<PageRoute>(() => normalizeRoute(window.location.pathname));
+  const [activeSection, setActiveSection] = useState<SectionId>('home');
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   useEffect(() => {
-    const onPopState = () => {
-      setRoute(normalizeRoute(window.location.pathname));
-      window.scrollTo({ top: 0 });
+    const onScroll = () => {
+      const ids: SectionId[] = ['home', 'about', 'projects', 'contact'];
+      for (let i = ids.length - 1; i >= 0; i--) {
+        const el = document.getElementById(ids[i]);
+        if (el && el.getBoundingClientRect().top <= 240) {
+          setActiveSection(ids[i]);
+          break;
+        }
+      }
     };
-    window.addEventListener('popstate', onPopState);
-    return () => window.removeEventListener('popstate', onPopState);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
-
-  const navigate = (to: PageRoute) => {
-    if (to === route) return;
-    window.history.pushState({}, '', to);
-    setRoute(to);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
 
   const handleCopyEmail = async () => {
     try {
@@ -43,11 +45,11 @@ export function App() {
     }
   };
 
-  const navItems: { label: string; path: PageRoute }[] = [
-    { label: 'Home', path: '/' },
-    { label: 'About', path: '/about' },
-    { label: 'Projects', path: '/projects' },
-    { label: 'Contact', path: '/contact' },
+  const navItems: { label: string; id: SectionId }[] = [
+    { label: 'Home', id: 'home' },
+    { label: 'About', id: 'about' },
+    { label: 'Projects', id: 'projects' },
+    { label: 'Contact', id: 'contact' },
   ];
 
   return (
@@ -61,23 +63,20 @@ export function App() {
       {/* Minimalist Top Bar */}
       <header className="sticky top-0 z-30 border-b border-crimson-600/10 bg-alabaster-50/85 backdrop-blur-md">
         <div className="mx-auto flex w-full max-w-5xl items-center justify-between px-6 py-5">
-          <button
-            type="button"
-            onClick={() => navigate('/')}
+          <a
+            href="#home"
             className="pop-interactive rounded-md px-1 font-serif text-2xl font-semibold tracking-tight text-ink-900 hover:text-crimson-600"
           >
             Harsh<span className="text-crimson-600">.</span>
-          </button>
+          </a>
 
-          <nav aria-label="Primary" className="flex items-center gap-4 text-sm font-medium sm:gap-6">
+          <nav aria-label="Primary" className="flex items-center gap-3 text-sm font-medium sm:gap-5">
             {navItems.map((item) => {
-              const isActive = route === item.path;
+              const isActive = activeSection === item.id;
               return (
-                <button
-                  key={item.path}
-                  type="button"
-                  onClick={() => navigate(item.path)}
-                  aria-current={isActive ? 'page' : undefined}
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
                   className={`pop-interactive rounded-full px-3 py-1 ${
                     isActive
                       ? 'bg-crimson-600/10 text-crimson-700'
@@ -85,7 +84,7 @@ export function App() {
                   }`}
                 >
                   {item.label}
-                </button>
+                </a>
               );
             })}
           </nav>
@@ -93,102 +92,55 @@ export function App() {
       </header>
 
       <main id="main-content" tabIndex={-1} className="relative z-10 flex-1">
-        {/* PAGE 1: HOME */}
-        {route === '/' && (
-          <div key="home" className="page-enter mx-auto max-w-5xl px-6 py-16 sm:py-24">
-            <div className="max-w-3xl">
-              <span className="font-mono text-xs uppercase tracking-[0.22em] text-crimson-600">
-                B.Tech CS &amp; AI · Bengaluru
-              </span>
+        {/* 1. HOME */}
+        <section id="home" className="mx-auto max-w-5xl px-6 pb-20 pt-16 sm:pb-24 sm:pt-24">
+          <div className="max-w-3xl">
+            <span className="font-mono text-xs uppercase tracking-[0.22em] text-crimson-600">
+              B.Tech CS &amp; AI · Bengaluru
+            </span>
 
-              <h1 className="mt-5 font-serif text-6xl font-semibold leading-[0.95] tracking-tight text-ink-900 sm:text-8xl">
-                Harsh Nahar<span className="text-crimson-600">.</span>
-              </h1>
+            <h1 className="mt-5 font-serif text-6xl font-semibold leading-[0.95] tracking-tight text-ink-900 sm:text-8xl">
+              Harsh Nahar<span className="text-crimson-600">.</span>
+            </h1>
 
-              <p className="mt-6 font-serif text-2xl italic leading-relaxed text-ink-600 sm:text-3xl">
-                Designing reliable software systems, open-source tooling, and quantitative research—with clarity and restraint.
-              </p>
+            <p className="mt-6 font-serif text-2xl italic leading-relaxed text-ink-600 sm:text-3xl">
+              Designing reliable software systems, open-source tooling, and quantitative research—with clarity and restraint.
+            </p>
 
-              <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink-600">
-                I&apos;m an undergraduate at Newton School of Technology focused on building practical full-stack applications, tamper-evident security architectures, and exploring systematic alpha research with WorldQuant.
-              </p>
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink-600">
+              I&apos;m an undergraduate at Newton School of Technology focused on building practical full-stack applications, tamper-evident security architectures, and exploring systematic alpha research with WorldQuant.
+            </p>
 
-              <div className="mt-9 flex flex-wrap items-center gap-4">
-                <button
-                  type="button"
-                  onClick={() => navigate('/projects')}
-                  className="pop-interactive inline-flex items-center gap-2 rounded-full bg-crimson-600 px-6 py-3 text-sm font-medium text-alabaster-50 hover:bg-crimson-700"
-                >
-                  View Selected Projects
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => navigate('/about')}
-                  className="pop-interactive rounded-full border border-ink-900/15 bg-white/75 px-6 py-3 text-sm font-medium text-ink-900 hover:border-crimson-600 hover:text-crimson-600"
-                >
-                  About Me
-                </button>
-              </div>
-            </div>
-
-            {/* Recent Work Index */}
-            <div className="mt-20 border-t border-crimson-600/15 pt-10">
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-xs uppercase tracking-widest text-ink-400">
-                  Recent Work
-                </span>
-                <button
-                  type="button"
-                  onClick={() => navigate('/projects')}
-                  className="pop-interactive rounded-full px-3 py-1 text-xs font-medium text-crimson-600 hover:bg-crimson-600/10"
-                >
-                  All Projects →
-                </button>
-              </div>
-
-              <div className="mt-6 divide-y divide-ink-900/10">
-                {PROJECTS.map((project) => (
-                  <div
-                    key={project.id}
-                    className="flex flex-col justify-between gap-3 py-5 sm:flex-row sm:items-center"
-                  >
-                    <div>
-                      <div className="flex items-center gap-3">
-                        <span className="font-mono text-xs text-crimson-600">{project.index}</span>
-                        <h2 className="font-serif text-2xl font-semibold text-ink-900">
-                          {project.title}
-                        </h2>
-                      </div>
-                      <p className="mt-1 text-sm text-ink-600">{project.subtitle}</p>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => setSelectedProject(project)}
-                      className="pop-interactive self-start rounded-full border border-ink-900/15 bg-white/80 px-4 py-1.5 text-sm font-medium text-ink-900 hover:border-crimson-600 hover:text-crimson-600 sm:self-center"
-                    >
-                      Inspect ↗
-                    </button>
-                  </div>
-                ))}
-              </div>
+            <div className="mt-9 flex flex-wrap items-center gap-4">
+              <a
+                href="#projects"
+                className="pop-interactive inline-flex items-center gap-2 rounded-full bg-crimson-600 px-6 py-3 text-sm font-medium text-alabaster-50 hover:bg-crimson-700"
+              >
+                View Selected Projects
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <a
+                href="#about"
+                className="pop-interactive rounded-full border border-ink-900/15 bg-white/75 px-6 py-3 text-sm font-medium text-ink-900 hover:border-crimson-600 hover:text-crimson-600"
+              >
+                About Me
+              </a>
             </div>
           </div>
-        )}
+        </section>
 
-        {/* PAGE 2: ABOUT */}
-        {route === '/about' && (
-          <div key="about" className="page-enter mx-auto max-w-5xl px-6 py-16 sm:py-20">
+        {/* 2. ABOUT */}
+        <section id="about" className="border-t border-crimson-600/15 py-20 sm:py-24">
+          <RevealBlock className="mx-auto max-w-5xl px-6">
             <span className="font-mono text-xs uppercase tracking-[0.22em] text-crimson-600">
               About
             </span>
-            <h1 className="mt-3 font-serif text-5xl font-semibold tracking-tight text-ink-900 sm:text-6xl">
+            <h2 className="mt-3 font-serif text-4xl font-semibold tracking-tight text-ink-900 sm:text-5xl">
               Background &amp; Focus<span className="text-crimson-600">.</span>
-            </h1>
+            </h2>
 
-            <div className="mt-10 grid gap-10 border-t border-crimson-600/15 pt-10 lg:grid-cols-12">
-              <div className="space-y-5 text-base leading-relaxed text-ink-600 lg:col-span-7">
+            <div className="mt-8 grid gap-10 lg:grid-cols-12">
+              <div className="space-y-4 text-base leading-relaxed text-ink-600 lg:col-span-7">
                 <p>{PROFILE.about}</p>
                 <p>
                   Across hackathons and independent systems work, I gravitate toward projects where correctness matters—whether that means forward-chaining SHA-256 audit logs in TRACELOCK, wiring structured browser tool-calls in WebMCP, or inspecting OS &amp; network internals in Python.
@@ -218,9 +170,9 @@ export function App() {
                   className="pop-interactive rounded-xl border border-crimson-600/10 bg-white/70 p-6 backdrop-blur-sm hover:border-crimson-600/35"
                 >
                   <div className="font-mono text-xs text-crimson-600">{cap.label}</div>
-                  <h2 className="mt-2 font-serif text-2xl font-semibold text-ink-900">
+                  <h3 className="mt-2 font-serif text-2xl font-semibold text-ink-900">
                     {cap.title}
-                  </h2>
+                  </h3>
                   <p className="mt-2 text-sm leading-relaxed text-ink-600">{cap.description}</p>
                   <div className="mt-4 flex flex-wrap gap-1.5">
                     {cap.items.map((item) => (
@@ -235,18 +187,18 @@ export function App() {
                 </div>
               ))}
             </div>
-          </div>
-        )}
+          </RevealBlock>
+        </section>
 
-        {/* PAGE 3: PROJECTS */}
-        {route === '/projects' && (
-          <div key="projects" className="page-enter mx-auto max-w-5xl px-6 py-16 sm:py-20">
+        {/* 3. PROJECTS */}
+        <section id="projects" className="border-t border-crimson-600/15 py-20 sm:py-24">
+          <RevealBlock className="mx-auto max-w-5xl px-6">
             <span className="font-mono text-xs uppercase tracking-[0.22em] text-crimson-600">
               Selected Work
             </span>
-            <h1 className="mt-3 font-serif text-5xl font-semibold tracking-tight text-ink-900 sm:text-6xl">
+            <h2 className="mt-3 font-serif text-4xl font-semibold tracking-tight text-ink-900 sm:text-5xl">
               Projects<span className="text-crimson-600">.</span>
-            </h1>
+            </h2>
             <p className="mt-3 max-w-xl font-serif text-xl italic text-ink-600">
               A focused collection of shipped builds, hackathon platforms, and systems tooling.
             </p>
@@ -265,10 +217,10 @@ export function App() {
                         <span className="text-ink-600">{project.badge}</span>
                       </div>
 
-                      <h2 className="mt-2 font-serif text-3xl font-semibold text-ink-900 sm:text-4xl">
+                      <h3 className="mt-2 font-serif text-3xl font-semibold text-ink-900 sm:text-4xl">
                         {project.title}
                         <span className="text-crimson-600">.</span>
-                      </h2>
+                      </h3>
 
                       <p className="mt-1 font-serif text-lg italic text-ink-600">
                         {project.subtitle}
@@ -327,18 +279,18 @@ export function App() {
                 </article>
               ))}
             </div>
-          </div>
-        )}
+          </RevealBlock>
+        </section>
 
-        {/* PAGE 4: CONTACT */}
-        {route === '/contact' && (
-          <div key="contact" className="page-enter mx-auto max-w-5xl px-6 py-16 sm:py-24">
+        {/* 4. CONTACT */}
+        <section id="contact" className="border-t border-crimson-600/15 py-20 sm:py-24">
+          <RevealBlock className="mx-auto max-w-5xl px-6">
             <span className="font-mono text-xs uppercase tracking-[0.22em] text-crimson-600">
               Contact
             </span>
-            <h1 className="mt-3 font-serif text-5xl font-semibold tracking-tight text-ink-900 sm:text-6xl">
+            <h2 className="mt-3 font-serif text-4xl font-semibold tracking-tight text-ink-900 sm:text-5xl">
               Let&apos;s connect<span className="text-crimson-600">.</span>
-            </h1>
+            </h2>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-ink-600">
               Open to software engineering roles, open-source collaborations, hackathon builds, and quantitative research conversations.
             </p>
@@ -411,8 +363,8 @@ export function App() {
                 </div>
               </div>
             </div>
-          </div>
-        )}
+          </RevealBlock>
+        </section>
       </main>
 
       {/* Minimal Footer */}
