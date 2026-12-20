@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail } from 'lucide-react';
 import { PROFILE, PROJECTS, type ProjectItem } from './data/portfolioData';
 import {
@@ -21,11 +21,54 @@ function RevealBlock({ children, className = '' }: { children: ReactNode; classN
   );
 }
 
+type SectionId = 'home' | 'about' | 'projects' | 'contact';
+
 export function App() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [activeSection, setActiveSection] = useState<SectionId>('home');
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [parallax, setParallax] = useState({ x: 0, y: 0 });
+
+  useEffect(() => {
+    const onScroll = () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(docHeight > 0 ? Math.min(100, (window.scrollY / docHeight) * 100) : 0);
+
+      const ids: SectionId[] = ['home', 'about', 'projects', 'contact'];
+      for (let i = ids.length - 1; i >= 0; i--) {
+        const el = document.getElementById(ids[i]);
+        if (el && el.getBoundingClientRect().top <= 240) {
+          setActiveSection(ids[i]);
+          break;
+        }
+      }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const handleHeroMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    setParallax({ x: nx * 16, y: ny * 16 });
+  };
+
+  const navLinkClass = (id: SectionId) =>
+    activeSection === id
+      ? 'border-b border-vermilion-500 pb-0.5 text-ink-900 transition-colors'
+      : 'text-ink-700 transition-colors hover:text-ink-900';
 
   return (
     <div className="relative min-h-screen washi-bg text-ink-900 overflow-x-clip">
+      {/* Subtle Top Scroll Progress Hairline */}
+      <div
+        aria-hidden="true"
+        className="fixed left-0 top-0 z-50 h-[2px] bg-vermilion-500 transition-[width] duration-75"
+        style={{ width: `${scrollProgress}%` }}
+      />
+
       <DriftingClouds />
       <FloatingPetals />
 
@@ -33,55 +76,62 @@ export function App() {
         Skip to main content
       </a>
 
-      {/* Minimal Editorial Header */}
-      <header className="relative z-30 mx-auto flex max-w-6xl items-center justify-between px-6 py-7">
-        <a
-          href="#home"
-          className="font-serif text-2xl font-semibold tracking-tight text-ink-900 transition-colors hover:text-vermilion-500"
-        >
-          HARSH<span className="text-vermilion-500">.</span>
-        </a>
+      {/* Sticky Glass Editorial Header */}
+      <header className="sticky top-0 z-30 border-b border-ink-900/5 bg-paper-50/75 backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
+          <a
+            href="#home"
+            className="font-serif text-2xl font-semibold tracking-tight text-ink-900 transition-colors hover:text-vermilion-500"
+          >
+            HARSH<span className="text-vermilion-500">.</span>
+          </a>
 
-        <nav aria-label="Primary" className="flex items-center gap-6 text-sm font-medium">
-          <a href="#home" className="border-b border-vermilion-500 pb-0.5 text-ink-900">
-            Home
-          </a>
-          <a href="#projects" className="text-ink-700 transition-colors hover:text-ink-900">
-            Projects
-          </a>
-          <a href="#about" className="text-ink-700 transition-colors hover:text-ink-900">
-            About
-          </a>
-          <a href="#contact" className="text-ink-700 transition-colors hover:text-ink-900">
-            Contact
-          </a>
-          <div className="hidden h-4 w-px bg-ink-900/15 sm:block" aria-hidden="true" />
-          <div className="hidden items-center gap-3 sm:flex">
-            <a
-              href={PROFILE.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Harsh Nahar on GitHub"
-              className="text-ink-500 transition-colors hover:text-ink-900"
-            >
-              <Github className="h-4 w-4" aria-hidden="true" />
+          <nav aria-label="Primary" className="flex items-center gap-6 text-sm font-medium">
+            <a href="#home" className={navLinkClass('home')}>
+              Home
             </a>
-            <a
-              href={PROFILE.linkedinUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Harsh Nahar on LinkedIn"
-              className="text-ink-500 transition-colors hover:text-ink-900"
-            >
-              <Linkedin className="h-4 w-4" aria-hidden="true" />
+            <a href="#about" className={navLinkClass('about')}>
+              About
             </a>
-          </div>
-        </nav>
+            <a href="#projects" className={navLinkClass('projects')}>
+              Projects
+            </a>
+            <a href="#contact" className={navLinkClass('contact')}>
+              Contact
+            </a>
+            <div className="hidden h-4 w-px bg-ink-900/15 sm:block" aria-hidden="true" />
+            <div className="hidden items-center gap-3 sm:flex">
+              <a
+                href={PROFILE.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Harsh Nahar on GitHub"
+                className="text-ink-500 transition-colors hover:text-ink-900"
+              >
+                <Github className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <a
+                href={PROFILE.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Harsh Nahar on LinkedIn"
+                className="text-ink-500 transition-colors hover:text-ink-900"
+              >
+                <Linkedin className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
+          </nav>
+        </div>
       </header>
 
       <main id="main-content" tabIndex={-1} className="relative z-10">
         {/* 1. Opening Hero Section */}
-        <section id="home" className="mx-auto max-w-6xl px-6 pb-20 pt-8 sm:pb-28 sm:pt-14">
+        <section
+          id="home"
+          onMouseMove={handleHeroMouseMove}
+          onMouseLeave={() => setParallax({ x: 0, y: 0 })}
+          className="mx-auto max-w-6xl px-6 pb-20 pt-10 sm:pb-28 sm:pt-16"
+        >
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <span
@@ -127,7 +177,7 @@ export function App() {
             </div>
 
             <div className="hero-stagger lg:col-span-5" style={{ animationDelay: '180ms' }}>
-              <HeroEnsoEmblem />
+              <HeroEnsoEmblem parallax={parallax} />
             </div>
           </div>
         </section>

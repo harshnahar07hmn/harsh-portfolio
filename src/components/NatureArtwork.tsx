@@ -1,20 +1,41 @@
 import type { ProjectItem } from '../data/portfolioData';
 
-const PETALS = Array.from({ length: 18 }, (_, i) => ({
-  id: i,
-  left: `${(i * 5.7 + 3) % 96}%`,
-  duration: `${11 + (i % 6) * 2.4}s`,
-  delay: `${-(i * 1.3)}s`,
-  size: i % 3 === 0 ? 11 : 8,
+const FOREGROUND_PETALS = Array.from({ length: 14 }, (_, i) => ({
+  id: `fg-${i}`,
+  left: `${(i * 7.1 + 4) % 95}%`,
+  duration: `${10 + (i % 5) * 2.1}s`,
+  delay: `${-(i * 1.4)}s`,
+  size: i % 2 === 0 ? 11 : 8,
+}));
+
+const BACKGROUND_PETALS = Array.from({ length: 10 }, (_, i) => ({
+  id: `bg-${i}`,
+  left: `${(i * 9.7 + 8) % 94}%`,
+  duration: `${16 + (i % 4) * 3}s`,
+  delay: `${-(i * 2.2)}s`,
+  size: 6,
 }));
 
 export function FloatingPetals() {
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-20 overflow-hidden">
-      {PETALS.map((p) => (
+      {BACKGROUND_PETALS.map((p) => (
         <span
           key={p.id}
-          className="petal-fall absolute -top-6 rounded-tl-full rounded-br-full bg-vermilion-500/55"
+          className="petal-fall absolute -top-6 rounded-tl-full rounded-br-full bg-vermilion-500/30 blur-[0.5px]"
+          style={{
+            left: p.left,
+            width: `${p.size}px`,
+            height: `${p.size * 0.65}px`,
+            animationDuration: p.duration,
+            animationDelay: p.delay,
+          }}
+        />
+      ))}
+      {FOREGROUND_PETALS.map((p) => (
+        <span
+          key={p.id}
+          className="petal-fall absolute -top-6 rounded-tl-full rounded-br-full bg-vermilion-500/60"
           style={{
             left: p.left,
             width: `${p.size}px`,
@@ -32,37 +53,37 @@ export function DriftingClouds() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-x-0 top-0 z-0 h-[540px] overflow-hidden opacity-85"
+      className="pointer-events-none fixed inset-x-0 top-0 z-0 h-[560px] overflow-hidden opacity-90"
     >
       <svg
-        viewBox="0 0 1440 400"
+        viewBox="0 0 1440 420"
         fill="none"
-        className="cloud-drift-1 absolute -top-4 left-0 w-[112%] max-w-none"
+        className="cloud-drift-1 absolute -top-6 left-0 w-[114%] max-w-none"
       >
         <path
-          d="M-60 190 Q120 120 290 165 T640 150 T980 175 T1320 140 T1520 180 L1520 400 L-60 400 Z"
+          d="M-60 190 Q120 115 290 165 T640 145 T980 175 T1320 135 T1520 180 L1520 420 L-60 420 Z"
           fill="url(#washiCloud1)"
         />
         <defs>
-          <linearGradient id="washiCloud1" x1="0" y1="120" x2="0" y2="380" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.72" />
+          <linearGradient id="washiCloud1" x1="0" y1="115" x2="0" y2="400" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.78" />
             <stop offset="100%" stopColor="#F7F4EE" stopOpacity="0" />
           </linearGradient>
         </defs>
       </svg>
 
       <svg
-        viewBox="0 0 1440 360"
+        viewBox="0 0 1440 380"
         fill="none"
-        className="cloud-drift-2 absolute top-16 -left-10 w-[112%] max-w-none"
+        className="cloud-drift-2 absolute top-16 -left-10 w-[114%] max-w-none"
       >
         <path
-          d="M-40 210 Q180 150 400 195 T820 175 T1220 205 T1500 170 L1500 360 L-40 360 Z"
+          d="M-40 215 Q180 150 400 195 T820 175 T1220 205 T1500 170 L1500 380 L-40 380 Z"
           fill="url(#washiCloud2)"
         />
         <defs>
-          <linearGradient id="washiCloud2" x1="0" y1="150" x2="0" y2="350" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#EFEAE0" stopOpacity="0.75" />
+          <linearGradient id="washiCloud2" x1="0" y1="150" x2="0" y2="360" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#EFEAE0" stopOpacity="0.78" />
             <stop offset="100%" stopColor="#F7F4EE" stopOpacity="0" />
           </linearGradient>
         </defs>
@@ -71,9 +92,13 @@ export function DriftingClouds() {
   );
 }
 
-export function HeroEnsoEmblem() {
+interface HeroEnsoEmblemProps {
+  parallax: { x: number; y: number };
+}
+
+export function HeroEnsoEmblem({ parallax }: HeroEnsoEmblemProps) {
   return (
-    <div className="relative mx-auto flex h-[320px] w-[320px] items-center justify-center sm:h-[390px] sm:w-[390px]">
+    <div className="relative mx-auto flex h-[320px] w-[320px] items-center justify-center sm:h-[400px] sm:w-[400px]">
       <div
         aria-hidden="true"
         className="sun-breathe absolute h-64 w-64 rounded-full bg-gradient-to-br from-vermilion-500/20 via-amber-300/15 to-transparent blur-2xl"
@@ -84,29 +109,41 @@ export function HeroEnsoEmblem() {
         fill="none"
         role="img"
         aria-label="Serene ink circle and mountain horizon illustration"
-        className="relative h-full w-full"
+        className="relative h-full w-full transition-transform duration-300 ease-out"
+        style={{
+          transform: `translate3d(${parallax.x * 0.6}px, ${parallax.y * 0.6}px, 0)`,
+        }}
       >
+        {/* Outer rotating ink ring */}
         <g className="enso-rotate">
           <circle
             cx="200"
             cy="200"
-            r="156"
+            r="158"
             stroke="#1C1F24"
             strokeWidth="1.25"
             strokeOpacity="0.22"
             strokeDasharray="10 8"
           />
+          <circle cx="200" cy="42" r="2.5" fill="#D14B3A" fillOpacity="0.7" />
         </g>
-        <circle cx="200" cy="200" r="140" stroke="#1C1F24" strokeWidth="1.6" strokeOpacity="0.55" />
+        <circle cx="200" cy="200" r="142" stroke="#1C1F24" strokeWidth="1.6" strokeOpacity="0.55" />
 
-        {/* Rising vermilion sun */}
-        <circle cx="244" cy="146" r="36" fill="#D14B3A" fillOpacity="0.9" />
+        {/* Rising vermilion sun (shifts slightly more for depth) */}
+        <g
+          style={{
+            transform: `translate3d(${parallax.x * 0.5}px, ${parallax.y * 0.5}px, 0)`,
+            transition: 'transform 0.3s ease-out',
+          }}
+        >
+          <circle cx="246" cy="146" r="36" fill="#D14B3A" fillOpacity="0.9" />
+        </g>
 
-        {/* Misty mountain layers */}
+        {/* Distant misty mountains */}
         <path
           d="M72 248 Q128 190 176 226 T275 198 T335 248 Z"
           fill="#4A6B5D"
-          fillOpacity="0.2"
+          fillOpacity="0.22"
         />
         <path
           d="M62 256 L138 192 L195 234 L252 178 L338 256"
@@ -116,6 +153,10 @@ export function HeroEnsoEmblem() {
           strokeLinejoin="round"
           strokeOpacity="0.82"
         />
+
+        {/* Subtle pine silhouette */}
+        <path d="M98 256 L98 232 M98 242 L91 236 M98 242 L105 236" stroke="#4A6B5D" strokeWidth="1.4" strokeLinecap="round" />
+        <path d="M304 256 L304 236 M304 245 L298 240 M304 245 L310 240" stroke="#4A6B5D" strokeWidth="1.4" strokeLinecap="round" />
 
         {/* Water reflections */}
         <line x1="120" y1="274" x2="280" y2="274" stroke="#1C1F24" strokeOpacity="0.25" strokeWidth="1" />
@@ -153,7 +194,7 @@ export function ProjectIllustration({ id, onOpen }: ProjectIllustrationProps) {
       type="button"
       onClick={onOpen}
       aria-label={`Inspect ${id} architecture and details`}
-      className="group relative block w-full overflow-hidden rounded-2xl border border-ink-900/10 bg-paper-100/75 p-5 text-left transition-all duration-500 hover:-translate-y-1.5 hover:border-vermilion-500/40 hover:shadow-2xl hover:shadow-ink-900/10"
+      className="group relative block w-full overflow-hidden rounded-2xl border border-ink-900/10 bg-paper-100/80 p-5 text-left transition-all duration-500 hover:-translate-y-1.5 hover:border-vermilion-500/45 hover:shadow-2xl hover:shadow-ink-900/10"
     >
       <div className="overflow-hidden rounded-xl transition-transform duration-500 group-hover:scale-[1.02]">
         {id === 'tracelock' && (
