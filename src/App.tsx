@@ -1,7 +1,14 @@
 import { useState, type ReactNode } from 'react';
-import { ArrowUpRight, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail } from 'lucide-react';
 import { PROFILE, PROJECTS, type ProjectItem } from './data/portfolioData';
-import { ArcReactorHero } from './components/StarkHudArtwork';
+import {
+  DriftingClouds,
+  FloatingPetals,
+  FooterInkHorizon,
+  HeroEnsoEmblem,
+  MountainDivider,
+  ProjectIllustration,
+} from './components/NatureArtwork';
 import { ProjectModal } from './components/ProjectModal';
 import { useReveal } from './hooks/useReveal';
 
@@ -18,158 +25,226 @@ export function App() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
   return (
-    <div className="relative min-h-screen stark-ambient-bg text-slate-100 overflow-x-clip">
+    <div className="relative min-h-screen washi-bg text-ink-900 overflow-x-clip">
+      <DriftingClouds />
+      <FloatingPetals />
+
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
 
-      {/* Clean Minimal Header */}
-      <header className="sticky top-0 z-40 border-b border-slate-800/70 bg-stark-950/80 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-          <a
-            href="#about"
-            className="flex items-center gap-2.5 font-display text-xl font-bold tracking-tight text-slate-50 transition-colors hover:text-arc-400"
-          >
-            <span className="h-2 w-2 rounded-full bg-arc-400 arc-pulse" />
-            <span>
-              Harsh<span className="text-crimson-500">.</span>
-            </span>
-          </a>
+      {/* Minimal Editorial Header */}
+      <header className="relative z-30 mx-auto flex max-w-6xl items-center justify-between px-6 py-7">
+        <a
+          href="#home"
+          className="font-serif text-2xl font-semibold tracking-tight text-ink-900 transition-colors hover:text-vermilion-500"
+        >
+          HARSH<span className="text-vermilion-500">.</span>
+        </a>
 
-          <nav aria-label="Primary" className="flex items-center gap-6 text-sm font-medium">
-            <a href="#about" className="text-slate-200 transition-colors hover:text-arc-400">
-              About
+        <nav aria-label="Primary" className="flex items-center gap-6 text-sm font-medium">
+          <a href="#home" className="border-b border-vermilion-500 pb-0.5 text-ink-900">
+            Home
+          </a>
+          <a href="#projects" className="text-ink-700 transition-colors hover:text-ink-900">
+            Projects
+          </a>
+          <a href="#about" className="text-ink-700 transition-colors hover:text-ink-900">
+            About
+          </a>
+          <a href="#contact" className="text-ink-700 transition-colors hover:text-ink-900">
+            Contact
+          </a>
+          <div className="hidden h-4 w-px bg-ink-900/15 sm:block" aria-hidden="true" />
+          <div className="hidden items-center gap-3 sm:flex">
+            <a
+              href={PROFILE.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Harsh Nahar on GitHub"
+              className="text-ink-500 transition-colors hover:text-ink-900"
+            >
+              <Github className="h-4 w-4" aria-hidden="true" />
             </a>
-            <a href="#projects" className="text-slate-400 transition-colors hover:text-slate-100">
-              Projects
+            <a
+              href={PROFILE.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Harsh Nahar on LinkedIn"
+              className="text-ink-500 transition-colors hover:text-ink-900"
+            >
+              <Linkedin className="h-4 w-4" aria-hidden="true" />
             </a>
-            <a href="#contact" className="text-slate-400 transition-colors hover:text-slate-100">
-              Contact
-            </a>
-            <div className="hidden h-4 w-px bg-slate-800 sm:block" aria-hidden="true" />
-            <div className="hidden items-center gap-3 sm:flex">
-              <a
-                href={PROFILE.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Harsh Nahar on GitHub"
-                className="text-slate-400 transition-colors hover:text-arc-400"
-              >
-                <Github className="h-4 w-4" aria-hidden="true" />
-              </a>
-              <a
-                href={PROFILE.linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Harsh Nahar on LinkedIn"
-                className="text-slate-400 transition-colors hover:text-arc-400"
-              >
-                <Linkedin className="h-4 w-4" aria-hidden="true" />
-              </a>
-            </div>
-          </nav>
-        </div>
+          </div>
+        </nav>
       </header>
 
       <main id="main-content" tabIndex={-1} className="relative z-10">
-        {/* 1. Opening About & Identity View */}
-        <section id="about" className="mx-auto max-w-5xl px-6 pb-20 pt-12 sm:pb-24 sm:pt-16">
-          <div className="grid items-center gap-12 lg:grid-cols-12">
+        {/* 1. Opening Hero Section */}
+        <section id="home" className="mx-auto max-w-6xl px-6 pb-20 pt-8 sm:pb-28 sm:pt-14">
+          <div className="grid items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <span className="font-mono text-xs uppercase tracking-[0.2em] text-arc-400">
-                About Me · Bengaluru
+              <span
+                className="hero-stagger inline-block font-mono text-xs uppercase tracking-[0.22em] text-ink-500"
+                style={{ animationDelay: '0ms' }}
+              >
+                CS &amp; AI · Open Source · WorldQuant
               </span>
 
-              <h1 className="mt-4 font-display text-5xl font-bold tracking-tight text-slate-50 sm:text-7xl">
-                Harsh Nahar<span className="text-crimson-500">.</span>
+              <h1
+                className="hero-stagger mt-4 font-serif text-6xl font-semibold leading-[0.95] tracking-tight text-ink-900 sm:text-8xl"
+                style={{ animationDelay: '100ms' }}
+              >
+                HARSH<span className="text-vermilion-500">.</span>
               </h1>
 
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-                {PROFILE.about}
+              <p
+                className="hero-stagger mt-5 max-w-lg font-serif text-2xl italic leading-snug text-ink-700 sm:text-3xl"
+                style={{ animationDelay: '200ms' }}
+              >
+                {PROFILE.tagline}
               </p>
 
-              <p className="mt-4 font-mono text-xs text-slate-400">
-                React · Next.js · TypeScript · Python · SHA-256 · WorldQuant BRAIN
-              </p>
-
-              <div className="mt-8 flex flex-wrap items-center gap-4">
+              <div
+                className="hero-stagger mt-8 flex flex-wrap items-center gap-6"
+                style={{ animationDelay: '300ms' }}
+              >
                 <a
                   href="#projects"
-                  className="inline-flex items-center gap-2 rounded-lg bg-crimson-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-crimson-500"
+                  className="inline-flex items-center gap-2 rounded-full bg-ink-900 px-6 py-3 text-sm font-medium text-paper-50 transition-all hover:-translate-y-0.5 hover:bg-vermilion-500"
                 >
                   Explore Projects
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </a>
                 <a
-                  href="#contact"
-                  className="inline-flex items-center gap-2 rounded-lg border border-slate-700 px-5 py-2.5 text-sm font-medium text-slate-200 transition-colors hover:border-arc-400 hover:text-arc-300"
+                  href="#about"
+                  className="inline-flex items-center gap-1.5 border-b border-ink-900/30 pb-1 text-sm font-medium text-ink-700 transition-colors hover:border-vermilion-500 hover:text-ink-900"
                 >
-                  Get in Touch
+                  About Me
+                  <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               </div>
             </div>
 
-            <div className="lg:col-span-5">
-              <ArcReactorHero />
+            <div className="hero-stagger lg:col-span-5" style={{ animationDelay: '180ms' }}>
+              <HeroEnsoEmblem />
             </div>
           </div>
         </section>
 
-        {/* 2. Selected Projects (Clean, Spacious Cards) */}
-        <section id="projects" className="border-t border-slate-800/70 py-20 sm:py-24">
-          <div className="mx-auto max-w-5xl px-6">
-            <RevealBlock>
-              <span className="font-mono text-xs uppercase tracking-[0.2em] text-arc-400">
-                Selected Work
-              </span>
-              <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-slate-50 sm:text-4xl">
-                Projects<span className="text-crimson-500">.</span>
+        {/* 2. About Section (Below Hero) */}
+        <section id="about" className="mx-auto max-w-6xl px-6 py-14 sm:py-20">
+          <RevealBlock className="grid gap-10 border-t border-ink-900/10 pt-14 lg:grid-cols-12">
+            <div className="lg:col-span-3">
+              <h2 className="font-serif text-4xl font-semibold tracking-tight text-ink-900">
+                About
               </h2>
-            </RevealBlock>
+              <div className="mt-3 h-0.5 w-10 bg-vermilion-500" />
+            </div>
 
-            <div className="mt-10 space-y-6">
-              {PROJECTS.map((project) => (
+            <div className="space-y-5 lg:col-span-6">
+              <p className="text-base leading-relaxed text-ink-700">{PROFILE.about}</p>
+
+              <div className="grid gap-4 pt-1 sm:grid-cols-2">
+                <div>
+                  <div className="font-mono text-[11px] uppercase tracking-wider text-ink-500">
+                    Engineering &amp; Web
+                  </div>
+                  <p className="mt-1 text-sm font-medium text-ink-900">
+                    React · Next.js · TypeScript · Tailwind
+                  </p>
+                </div>
+                <div>
+                  <div className="font-mono text-[11px] uppercase tracking-wider text-ink-500">
+                    Systems &amp; Research
+                  </div>
+                  <p className="mt-1 text-sm font-medium text-ink-900">
+                    Python · SHA-256 · Git · WorldQuant BRAIN
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="border-t border-ink-900/10 pt-6 lg:col-span-3 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+              <div className="font-mono text-[11px] uppercase tracking-wider text-ink-500">
+                Education
+              </div>
+              <div className="mt-2 font-semibold text-ink-900">B.Tech in CS &amp; AI</div>
+              <div className="mt-0.5 text-sm text-ink-700">Newton School of Technology</div>
+              <div className="mt-0.5 text-sm text-ink-500">{PROFILE.location}</div>
+            </div>
+          </RevealBlock>
+        </section>
+
+        <MountainDivider />
+
+        {/* 3. Selected Projects */}
+        <section id="projects" className="mx-auto max-w-6xl px-6 py-16 sm:py-24">
+          <RevealBlock className="max-w-2xl">
+            <span className="font-mono text-xs uppercase tracking-[0.2em] text-vermilion-500">
+              Selected Work
+            </span>
+            <h2 className="mt-2 font-serif text-5xl font-semibold tracking-tight text-ink-900 sm:text-6xl">
+              Selected Projects<span className="text-vermilion-500">.</span>
+            </h2>
+            <p className="mt-3 font-serif text-xl italic text-ink-500">
+              A few projects where I&apos;ve turned ideas into working systems.
+            </p>
+          </RevealBlock>
+
+          <div className="mt-16 space-y-24">
+            {PROJECTS.map((project, idx) => {
+              const isReversed = idx % 2 === 1;
+              return (
                 <RevealBlock key={project.id}>
-                  <article className="group rounded-2xl border border-slate-800/90 bg-stark-900/75 p-6 transition-all duration-300 hover:border-arc-400/40 sm:p-8">
-                    <div className="flex flex-col justify-between gap-6 md:flex-row md:items-start">
-                      <div className="max-w-2xl">
-                        <div className="flex items-center gap-3 font-mono text-xs">
-                          <span className="text-titanium-400">{project.index}</span>
-                          <span className="text-slate-600">/</span>
-                          <span className="text-arc-400">{project.badge}</span>
-                        </div>
+                  <article className="grid items-center gap-10 lg:grid-cols-12">
+                    <div className={`lg:col-span-6 ${isReversed ? 'lg:order-2' : ''}`}>
+                      <ProjectIllustration
+                        id={project.id}
+                        onOpen={() => setSelectedProject(project)}
+                      />
+                    </div>
 
-                        <h3 className="mt-2 font-display text-2xl font-bold tracking-tight text-slate-50 sm:text-3xl">
-                          {project.title}
-                        </h3>
-
-                        <p className="mt-1 text-sm font-medium text-slate-400">
-                          {project.subtitle}
-                        </p>
-
-                        <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
-                          {project.summary}
-                        </p>
-
-                        <div className="mt-5 flex flex-wrap gap-2">
-                          {project.stack.map((tech) => (
-                            <span
-                              key={tech}
-                              className="rounded-md border border-slate-800 bg-stark-950 px-2.5 py-1 font-mono text-xs text-slate-300"
-                            >
-                              {tech}
-                            </span>
-                          ))}
-                        </div>
+                    <div className={`lg:col-span-6 ${isReversed ? 'lg:order-1' : ''}`}>
+                      <div className="flex items-center gap-3 font-mono text-xs text-ink-500">
+                        <span className="text-vermilion-500">{project.index}</span>
+                        <span className="h-px w-6 bg-ink-900/20" aria-hidden="true" />
+                        <span>{project.badge}</span>
                       </div>
 
-                      <div className="flex shrink-0 flex-wrap items-center gap-3 md:flex-col md:items-end">
+                      <h3 className="mt-3 font-serif text-4xl font-semibold tracking-tight text-ink-900">
+                        {project.title}
+                        <span className="text-vermilion-500">.</span>
+                      </h3>
+
+                      <p className="mt-2 font-serif text-xl italic text-ink-700">
+                        {project.subtitle}
+                      </p>
+
+                      <p className="mt-4 text-sm leading-relaxed text-ink-700">
+                        {project.summary}
+                      </p>
+
+                      <p className="mt-2 text-xs font-medium text-sage-600">{project.role}</p>
+
+                      <div className="mt-5 flex flex-wrap gap-2">
+                        {project.stack.map((tech) => (
+                          <span
+                            key={tech}
+                            className="rounded-full border border-ink-900/10 bg-paper-100 px-3 py-1 font-mono text-xs text-ink-700"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+
+                      <div className="mt-7 flex flex-wrap items-center gap-4">
                         {project.liveUrl && (
                           <a
                             href={project.liveUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 rounded-lg bg-crimson-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-crimson-500"
+                            className="inline-flex items-center gap-1.5 rounded-full bg-ink-900 px-5 py-2.5 text-sm font-medium text-paper-50 transition-all hover:-translate-y-0.5 hover:bg-vermilion-500"
                           >
                             Live Demo
                             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -181,7 +256,7 @@ export function App() {
                             href={project.githubUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-stark-950 px-4 py-2 text-sm font-medium text-slate-200 transition-colors hover:border-arc-400 hover:text-arc-300"
+                            className="inline-flex items-center gap-1.5 rounded-full border border-ink-900/20 px-5 py-2.5 text-sm font-medium text-ink-900 transition-all hover:-translate-y-0.5 hover:border-ink-900"
                           >
                             <Github className="h-4 w-4" aria-hidden="true" />
                             GitHub
@@ -191,7 +266,7 @@ export function App() {
                         <button
                           type="button"
                           onClick={() => setSelectedProject(project)}
-                          className="text-sm font-medium text-slate-400 underline-offset-4 transition-colors hover:text-arc-300 hover:underline"
+                          className="border-b border-ink-900/30 pb-0.5 text-sm font-medium text-ink-700 transition-colors hover:border-vermilion-500 hover:text-vermilion-600"
                         >
                           Architecture Details
                         </button>
@@ -199,33 +274,30 @@ export function App() {
                     </div>
                   </article>
                 </RevealBlock>
-              ))}
-            </div>
+              );
+            })}
           </div>
         </section>
       </main>
 
-      {/* 3. Minimal Contact Footer */}
-      <footer id="contact" className="border-t border-slate-800/70 py-16">
-        <div className="mx-auto max-w-5xl px-6 text-center">
+      {/* 4. Dark Ink Horizon Footer */}
+      <FooterInkHorizon />
+      <footer id="contact" className="relative z-10 bg-ink-950 pb-20 pt-10 text-paper-50">
+        <div className="mx-auto max-w-6xl px-6 text-center">
           <RevealBlock>
-            <h2 className="font-display text-3xl font-bold tracking-tight text-slate-50 sm:text-4xl">
-              Let&apos;s connect<span className="text-crimson-500">.</span>
+            <span className="font-mono text-xs uppercase tracking-[0.25em] text-paper-200/60">
+              — Connect —
+            </span>
+            <h2 className="mt-4 font-serif text-4xl font-semibold tracking-tight text-paper-50 sm:text-5xl">
+              Let&apos;s build something intelligent<span className="text-vermilion-500">.</span>
             </h2>
 
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
-              <a
-                href={`mailto:${PROFILE.email}`}
-                className="inline-flex items-center gap-2 rounded-lg bg-arc-400 px-5 py-2.5 text-sm font-semibold text-stark-950 transition-colors hover:bg-arc-300"
-              >
-                <Mail className="h-4 w-4" aria-hidden="true" />
-                {PROFILE.email}
-              </a>
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-6 text-sm font-medium">
               <a
                 href={PROFILE.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-slate-800 px-5 py-2.5 text-sm font-medium text-slate-200 transition-colors hover:border-arc-400 hover:text-arc-300"
+                className="inline-flex items-center gap-2 text-paper-200 transition-colors hover:text-vermilion-500"
               >
                 <Github className="h-4 w-4" aria-hidden="true" />
                 GitHub
@@ -234,14 +306,21 @@ export function App() {
                 href={PROFILE.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-slate-800 px-5 py-2.5 text-sm font-medium text-slate-200 transition-colors hover:border-arc-400 hover:text-arc-300"
+                className="inline-flex items-center gap-2 text-paper-200 transition-colors hover:text-vermilion-500"
               >
                 <Linkedin className="h-4 w-4" aria-hidden="true" />
                 LinkedIn
               </a>
+              <a
+                href={`mailto:${PROFILE.email}`}
+                className="inline-flex items-center gap-2 text-paper-200 transition-colors hover:text-vermilion-500"
+              >
+                <Mail className="h-4 w-4" aria-hidden="true" />
+                Email
+              </a>
             </div>
 
-            <p className="mt-10 font-mono text-xs text-slate-500">
+            <p className="mt-12 font-mono text-xs text-paper-200/40">
               © 2026 {PROFILE.name} · Newton School of Technology, Bengaluru
             </p>
           </RevealBlock>

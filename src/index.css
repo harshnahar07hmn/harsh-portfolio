@@ -3,10 +3,11 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: dark;
-  --bg-stark: #080a0f;
-  --accent-arc: #38bdf8;
-  scrollbar-color: #1e293b #080a0f;
+  color-scheme: light;
+  --bg-paper: #f7f4ee;
+  --text-ink: #1c1f24;
+  --accent-vermilion: #d14b3a;
+  scrollbar-color: #c5bdb0 #f7f4ee;
 }
 
 @supports not (scrollbar-color: auto) {
@@ -14,17 +15,17 @@
     width: 10px;
   }
   html::-webkit-scrollbar-track {
-    background: #080a0f;
+    background: #f7f4ee;
   }
   html::-webkit-scrollbar-thumb {
-    background: #1e293b;
+    background: #c5bdb0;
     border-radius: 9999px;
   }
 }
 
 html {
   scroll-behavior: smooth;
-  accent-color: var(--accent-arc);
+  accent-color: var(--accent-vermilion);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -34,7 +35,7 @@ html {
 }
 
 :where(a:any-link, button, [tabindex]):focus-visible {
-  outline: 2px solid var(--accent-arc);
+  outline: 2px solid var(--accent-vermilion);
   outline-offset: 3px;
 }
 
@@ -44,8 +45,8 @@ html {
   left: 1rem;
   z-index: 100;
   padding: 0.625rem 1rem;
-  background: var(--accent-arc);
-  color: #080a0f;
+  background: var(--accent-vermilion);
+  color: #f7f4ee;
   font-weight: 600;
   border-radius: 0.5rem;
   transition: top 0.15s ease;
@@ -55,27 +56,35 @@ html {
   top: 1rem;
 }
 
-/* Clean ambient Stark glow (no noisy grid) */
-.stark-ambient-bg {
-  background-color: #080a0f;
+/* Warm textured washi-paper atmosphere */
+.washi-bg {
+  background-color: #f7f4ee;
   background-image:
-    radial-gradient(ellipse 60% 45% at 78% 12%, rgba(56, 189, 248, 0.1), transparent 60%),
-    radial-gradient(ellipse 50% 38% at 14% 8%, rgba(239, 68, 68, 0.08), transparent 58%);
+    radial-gradient(ellipse 75% 45% at 78% 8%, rgba(209, 75, 58, 0.08), transparent 60%),
+    radial-gradient(ellipse 65% 45% at 12% 20%, rgba(74, 107, 93, 0.07), transparent 60%),
+    radial-gradient(ellipse 80% 50% at 50% 65%, rgba(227, 221, 209, 0.5), transparent 70%);
 }
 
-/* Scroll-triggered reveal */
+/* Hero staggered entrance & scroll reveals */
+.hero-stagger,
 .scroll-reveal {
   opacity: 1;
   transform: translateY(0);
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .hero-stagger {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: heroFadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
   .scroll-reveal {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(26px);
     transition:
-      opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-      transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .scroll-reveal.is-visible {
@@ -83,77 +92,119 @@ html {
     transform: translateY(0);
   }
 
-  .hud-spin-slow {
-    animation: hudSpin 36s linear infinite;
+  .cloud-drift-1 {
+    animation: cloudDrift1 32s ease-in-out infinite alternate;
+  }
+
+  .cloud-drift-2 {
+    animation: cloudDrift2 40s ease-in-out infinite alternate;
+  }
+
+  .sun-breathe {
+    animation: sunBreathe 7s ease-in-out infinite;
+  }
+
+  .enso-rotate {
+    animation: ensoRotate 50s linear infinite;
     transform-origin: center;
   }
 
-  .hud-spin-reverse {
-    animation: hudSpinReverse 24s linear infinite;
-    transform-origin: center;
-  }
-
-  .arc-pulse {
-    animation: arcPulse 4.5s ease-in-out infinite;
+  .petal-fall {
+    animation-name: petalFall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
   }
 }
 
-@keyframes hudSpin {
+@keyframes heroFadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cloudDrift1 {
   from {
-    transform: rotate(0deg);
+    transform: translateX(-3%) translateY(0);
   }
   to {
-    transform: rotate(360deg);
+    transform: translateX(3%) translateY(-8px);
   }
 }
 
-@keyframes hudSpinReverse {
+@keyframes cloudDrift2 {
   from {
-    transform: rotate(360deg);
+    transform: translateX(3%) translateY(0);
   }
   to {
-    transform: rotate(0deg);
+    transform: translateX(-3%) translateY(6px);
   }
 }
 
-@keyframes arcPulse {
+@keyframes sunBreathe {
   0%, 100% {
-    opacity: 0.72;
     transform: scale(1);
+    opacity: 0.85;
   }
   50% {
+    transform: scale(1.06);
     opacity: 1;
-    transform: scale(1.04);
+  }
+}
+
+@keyframes ensoRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -8vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.78;
+  }
+  85% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(65px, 108vh, 0) rotate(320deg);
+    opacity: 0;
   }
 }
 
 /* Native <dialog> modal */
 dialog.project-dialog {
   margin: auto;
-  max-width: min(42rem, calc(100vw - 2rem));
+  max-width: min(44rem, calc(100vw - 2rem));
   width: 100%;
-  border: 1px solid rgba(148, 163, 184, 0.16);
-  border-radius: 1rem;
-  background: #0f131c;
-  color: #f8fafc;
+  border: 1px solid rgba(28, 31, 36, 0.14);
+  border-radius: 1.25rem;
+  background: #f7f4ee;
+  color: #1c1f24;
   padding: 0;
-  box-shadow: 0 30px 80px -15px rgba(0, 0, 0, 0.85);
+  box-shadow: 0 30px 70px -15px rgba(17, 19, 24, 0.28);
 }
 
 dialog.project-dialog::backdrop {
-  background: rgba(4, 6, 12, 0.8);
-  backdrop-filter: blur(8px);
+  background: rgba(17, 19, 24, 0.58);
+  backdrop-filter: blur(6px);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   dialog.project-dialog {
     opacity: 0;
-    transform: translateY(12px) scale(0.98);
+    transform: translateY(14px) scale(0.98);
     transition:
-      opacity 0.2s ease-out,
-      transform 0.2s ease-out,
-      display 0.2s allow-discrete,
-      overlay 0.2s allow-discrete;
+      opacity 0.22s ease-out,
+      transform 0.22s ease-out,
+      display 0.22s allow-discrete,
+      overlay 0.22s allow-discrete;
   }
 
   dialog.project-dialog[open] {
@@ -164,7 +215,7 @@ dialog.project-dialog::backdrop {
   @starting-style {
     dialog.project-dialog[open] {
       opacity: 0;
-      transform: translateY(12px) scale(0.98);
+      transform: translateY(14px) scale(0.98);
     }
   }
 }
