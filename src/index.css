@@ -4,10 +4,9 @@
 
 :root {
   color-scheme: light;
-  --bg-paper: #f7f4ee;
-  --text-ink: #1c1f24;
-  --accent-vermilion: #d14b3a;
-  scrollbar-color: #c5bdb0 #f7f4ee;
+  --bg-alabaster: #faf8f5;
+  --accent-crimson: #c83e37;
+  scrollbar-color: #d4cdc3 #faf8f5;
 }
 
 @supports not (scrollbar-color: auto) {
@@ -15,17 +14,17 @@
     width: 10px;
   }
   html::-webkit-scrollbar-track {
-    background: #f7f4ee;
+    background: #faf8f5;
   }
   html::-webkit-scrollbar-thumb {
-    background: #c5bdb0;
+    background: #d4cdc3;
     border-radius: 9999px;
   }
 }
 
 html {
   scroll-behavior: smooth;
-  accent-color: var(--accent-vermilion);
+  accent-color: var(--accent-crimson);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -35,7 +34,7 @@ html {
 }
 
 :where(a:any-link, button, [tabindex]):focus-visible {
-  outline: 2px solid var(--accent-vermilion);
+  outline: 2px solid var(--accent-crimson);
   outline-offset: 3px;
 }
 
@@ -45,8 +44,8 @@ html {
   left: 1rem;
   z-index: 100;
   padding: 0.625rem 1rem;
-  background: var(--accent-vermilion);
-  color: #f7f4ee;
+  background: var(--accent-crimson);
+  color: #faf8f5;
   font-weight: 600;
   border-radius: 0.5rem;
   transition: top 0.15s ease;
@@ -56,155 +55,70 @@ html {
   top: 1rem;
 }
 
-/* Warm textured washi-paper atmosphere */
-.washi-bg {
-  background-color: #f7f4ee;
+/* Soft reddish tint + white fade veil across the whole portfolio */
+.crimson-white-fade {
+  background-color: #faf8f5;
   background-image:
-    radial-gradient(ellipse 75% 45% at 78% 8%, rgba(209, 75, 58, 0.08), transparent 60%),
-    radial-gradient(ellipse 65% 45% at 12% 20%, rgba(74, 107, 93, 0.07), transparent 60%),
-    radial-gradient(ellipse 80% 50% at 50% 65%, rgba(227, 221, 209, 0.5), transparent 70%);
+    radial-gradient(ellipse 80% 55% at 85% 5%, rgba(200, 62, 55, 0.085), rgba(255, 255, 255, 0.65) 55%, transparent 80%),
+    radial-gradient(ellipse 70% 50% at 10% 85%, rgba(176, 46, 40, 0.065), rgba(255, 255, 255, 0.5) 55%, transparent 80%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(250, 248, 245, 0.35) 50%, rgba(255, 255, 255, 0.75) 100%);
 }
 
-/* Hero staggered entrance & scroll reveals */
-.hero-stagger,
-.scroll-reveal {
+/* Subtle paper-grain texture overlay */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+/* Page transition animation */
+.page-enter {
   opacity: 1;
   transform: translateY(0);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero-stagger {
-    opacity: 0;
-    transform: translateY(20px);
-    animation: heroFadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  }
-
-  .scroll-reveal {
-    opacity: 0;
-    transform: translateY(26px);
-    transition:
-      opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-      transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .scroll-reveal.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .cloud-drift-1 {
-    animation: cloudDrift1 32s ease-in-out infinite alternate;
-  }
-
-  .cloud-drift-2 {
-    animation: cloudDrift2 40s ease-in-out infinite alternate;
-  }
-
-  .sun-breathe {
-    animation: sunBreathe 7s ease-in-out infinite;
-  }
-
-  .enso-rotate {
-    animation: ensoRotate 50s linear infinite;
-    transform-origin: center;
-  }
-
-  .petal-fall {
-    animation-name: petalFall;
-    animation-timing-function: linear;
-    animation-iteration-count: infinite;
+  .page-enter {
+    animation: pageFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 }
 
-@keyframes heroFadeUp {
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@keyframes cloudDrift1 {
-  from {
-    transform: translateX(-3%) translateY(0);
-  }
-  to {
-    transform: translateX(3%) translateY(-8px);
-  }
-}
-
-@keyframes cloudDrift2 {
-  from {
-    transform: translateX(3%) translateY(0);
-  }
-  to {
-    transform: translateX(-3%) translateY(6px);
-  }
-}
-
-@keyframes sunBreathe {
-  0%, 100% {
-    transform: scale(1);
-    opacity: 0.85;
-  }
-  50% {
-    transform: scale(1.06);
-    opacity: 1;
-  }
-}
-
-@keyframes ensoRotate {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes petalFall {
-  0% {
-    transform: translate3d(0, -8vh, 0) rotate(0deg);
-    opacity: 0;
-  }
-  10% {
-    opacity: 0.78;
-  }
-  85% {
-    opacity: 0.75;
-  }
-  100% {
-    transform: translate3d(65px, 108vh, 0) rotate(320deg);
-    opacity: 0;
   }
 }
 
 /* Native <dialog> modal */
 dialog.project-dialog {
   margin: auto;
-  max-width: min(44rem, calc(100vw - 2rem));
+  max-width: min(42rem, calc(100vw - 2rem));
   width: 100%;
-  border: 1px solid rgba(28, 31, 36, 0.14);
-  border-radius: 1.25rem;
-  background: #f7f4ee;
-  color: #1c1f24;
+  border: 1px solid rgba(200, 62, 55, 0.18);
+  border-radius: 1rem;
+  background: #faf8f5;
+  color: #1c1c21;
   padding: 0;
-  box-shadow: 0 30px 70px -15px rgba(17, 19, 24, 0.28);
+  box-shadow: 0 30px 70px -15px rgba(20, 20, 23, 0.22);
 }
 
 dialog.project-dialog::backdrop {
-  background: rgba(17, 19, 24, 0.58);
+  background: rgba(20, 20, 23, 0.45);
   backdrop-filter: blur(6px);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   dialog.project-dialog {
     opacity: 0;
-    transform: translateY(14px) scale(0.98);
+    transform: translateY(12px) scale(0.98);
     transition:
-      opacity 0.22s ease-out,
-      transform 0.22s ease-out,
-      display 0.22s allow-discrete,
-      overlay 0.22s allow-discrete;
+      opacity 0.2s ease-out,
+      transform 0.2s ease-out,
+      display 0.2s allow-discrete,
+      overlay 0.2s allow-discrete;
   }
 
   dialog.project-dialog[open] {
@@ -215,7 +129,7 @@ dialog.project-dialog::backdrop {
   @starting-style {
     dialog.project-dialog[open] {
       opacity: 0;
-      transform: translateY(14px) scale(0.98);
+      transform: translateY(12px) scale(0.98);
     }
   }
 }
