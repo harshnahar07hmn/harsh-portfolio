@@ -127,6 +127,31 @@ export function App() {
               </a>
             </div>
           </div>
+
+          {/* Quick Project Jump List right on Home */}
+          <div className="mt-16 border-t border-crimson-600/15 pt-8">
+            <span className="font-mono text-xs uppercase tracking-widest text-ink-400">
+              Jump to Project
+            </span>
+            <div className="mt-4 grid gap-4 sm:grid-cols-3">
+              {PROJECTS.map((project) => (
+                <a
+                  key={project.id}
+                  href={`#project-${project.id}`}
+                  className="pop-card group block rounded-xl border border-crimson-600/15 bg-white/70 p-4 backdrop-blur-sm hover:border-crimson-600/45"
+                >
+                  <div className="flex items-center justify-between font-mono text-xs text-crimson-600">
+                    <span>{project.index}</span>
+                    <span className="transition-transform group-hover:translate-x-0.5">↓</span>
+                  </div>
+                  <div className="mt-1.5 font-serif text-xl font-semibold text-ink-900">
+                    {project.title}
+                  </div>
+                  <p className="mt-1 line-clamp-2 text-xs text-ink-600">{project.subtitle}</p>
+                </a>
+              ))}
+            </div>
+          </div>
         </section>
 
         {/* 2. ABOUT */}
@@ -207,7 +232,8 @@ export function App() {
               {PROJECTS.map((project) => (
                 <article
                   key={project.id}
-                  className="rounded-2xl border border-crimson-600/15 bg-white/70 p-7 backdrop-blur-sm transition-colors hover:border-crimson-600/40 sm:p-9"
+                  id={`project-${project.id}`}
+                  className="pop-card scroll-mt-24 rounded-2xl border border-crimson-600/15 bg-white/70 p-7 backdrop-blur-sm hover:border-crimson-600/45 sm:p-9"
                 >
                   <div className="flex flex-col justify-between gap-6 md:flex-row md:items-start">
                     <div className="max-w-2xl">
@@ -296,7 +322,7 @@ export function App() {
             </p>
 
             <div className="mt-10 grid gap-6 sm:grid-cols-2">
-              <div className="rounded-2xl border border-crimson-600/15 bg-white/70 p-7 backdrop-blur-sm">
+              <div className="pop-card rounded-2xl border border-crimson-600/15 bg-white/70 p-7 backdrop-blur-sm hover:border-crimson-600/40">
                 <div className="font-mono text-xs uppercase tracking-wider text-ink-400">
                   Direct Email
                 </div>
@@ -331,7 +357,7 @@ export function App() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-crimson-600/15 bg-white/70 p-7 backdrop-blur-sm">
+              <div className="pop-card rounded-2xl border border-crimson-600/15 bg-white/70 p-7 backdrop-blur-sm hover:border-crimson-600/40">
                 <div className="font-mono text-xs uppercase tracking-wider text-ink-400">
                   Profiles
                 </div>
