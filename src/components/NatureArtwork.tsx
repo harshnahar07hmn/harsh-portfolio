@@ -102,14 +102,17 @@ export function DriftingClouds() {
 
 interface HeroEnsoEmblemProps {
   parallax: { x: number; y: number };
+  isMoving?: boolean;
 }
 
-export function HeroEnsoEmblem({ parallax }: HeroEnsoEmblemProps) {
+export function HeroEnsoEmblem({ parallax, isMoving = false }: HeroEnsoEmblemProps) {
   return (
     <div className="relative mx-auto flex h-[300px] w-[300px] items-center justify-center sm:h-[400px] sm:w-[400px] lg:h-[460px] lg:w-[460px]">
       <div
         aria-hidden="true"
-        className="sun-breathe absolute h-56 w-56 rounded-full bg-gradient-to-br from-vermilion-500/25 via-vermilion-400/10 to-transparent blur-2xl sm:h-72 sm:w-72"
+        className={`sun-breathe absolute h-56 w-56 rounded-full bg-gradient-to-br from-vermilion-500/25 via-vermilion-400/10 to-transparent blur-2xl transition-opacity sm:h-72 sm:w-72 ${
+          isMoving ? 'opacity-100 duration-300' : 'opacity-45 duration-1000'
+        }`}
       />
 
       <svg
@@ -117,7 +120,9 @@ export function HeroEnsoEmblem({ parallax }: HeroEnsoEmblemProps) {
         fill="none"
         role="img"
         aria-label="Rotating ink ensō circle over layered misty mountains and a rising vermilion sun"
-        className="relative h-full w-full transition-transform duration-300 ease-out"
+        className={`relative h-full w-full transition-all ease-out ${
+          isMoving ? 'opacity-100 duration-300' : 'opacity-90 duration-1000'
+        }`}
         style={{
           transform: `translate3d(${parallax.x * 10}px, ${parallax.y * 10}px, 0)`,
         }}

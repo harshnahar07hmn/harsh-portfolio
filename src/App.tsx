@@ -78,6 +78,7 @@ export function App() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [parallax, setParallax] = useState({ x: 0, y: 0 });
+  const [isPointerMoving, setIsPointerMoving] = useState(false);
 
   /* Scroll spy for the header nav */
   useEffect(() => {
@@ -103,12 +104,21 @@ export function App() {
     if (!finePointer || reducedMotion) return;
 
     let frame = 0;
+    let idleTimer: number | undefined;
     let nextX = 0;
     let nextY = 0;
 
     const onMove = (e: MouseEvent) => {
       nextX = (e.clientX / window.innerWidth - 0.5) * 2;
       nextY = (e.clientY / window.innerHeight - 0.5) * 2;
+      setIsPointerMoving(true);
+
+      if (idleTimer) window.clearTimeout(idleTimer);
+      idleTimer = window.setTimeout(() => {
+        setIsPointerMoving(false);
+        setParallax({ x: 0, y: 0 });
+      }, 240);
+
       if (!frame) {
         frame = window.requestAnimationFrame(() => {
           setParallax({ x: nextX, y: nextY });
@@ -121,6 +131,7 @@ export function App() {
     return () => {
       window.removeEventListener('mousemove', onMove);
       if (frame) window.cancelAnimationFrame(frame);
+      if (idleTimer) window.clearTimeout(idleTimer);
     };
   }, []);
 
@@ -265,7 +276,7 @@ export function App() {
                 墨と紙
               </span>
               <Reveal delay={200}>
-                <HeroEnsoEmblem parallax={parallax} />
+                <HeroEnsoEmblem parallax={parallax} isMoving={isPointerMoving} />
               </Reveal>
             </div>
           </div>
