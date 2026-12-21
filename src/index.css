@@ -428,16 +428,18 @@ dialog.project-dialog::backdrop {
 
 @media (prefers-reduced-motion: no-preference) {
   .pop-card:hover {
-    transform: translateY(-4px) scale(1.012);
-    box-shadow: 0 18px 40px -14px rgba(200, 62, 55, 0.16);
+    transform: translateY(-5px) scale(1.015);
+    background-color: rgba(254, 242, 242, 0.95);
+    border-color: rgba(200, 62, 55, 0.55);
+    box-shadow: 0 20px 44px -12px rgba(200, 62, 55, 0.24);
   }
 }
 
 /* Reddish tint + white fade veil across the whole portfolio */
 .crimson-white-fade {
-  background-color: #faf8f5;
+  background-color: #faf6f4;
   background-image:
-    radial-gradient(ellipse 80% 55% at 85% 5%, rgba(200, 62, 55, 0.095), rgba(255, 255, 255, 0.65) 55%, transparent 80%),
-    radial-gradient(ellipse 70% 50% at 10% 85%, rgba(176, 46, 40, 0.075), rgba(255, 255, 255, 0.5) 55%, transparent 80%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(250, 248, 245, 0.35) 50%, rgba(255, 255, 255, 0.75) 100%);
+    radial-gradient(ellipse 85% 58% at 88% 4%, rgba(200, 62, 55, 0.15), rgba(255, 255, 255, 0.55) 55%, transparent 82%),
+    radial-gradient(ellipse 75% 52% at 8% 88%, rgba(176, 46, 40, 0.12), rgba(255, 255, 255, 0.45) 55%, transparent 82%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(250, 242, 240, 0.42) 50%, rgba(255, 255, 255, 0.68) 100%);
 }
