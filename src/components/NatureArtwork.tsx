@@ -100,19 +100,12 @@ export function DriftingClouds() {
   );
 }
 
-interface HeroEnsoEmblemProps {
-  parallax: { x: number; y: number };
-  isMoving?: boolean;
-}
-
-export function HeroEnsoEmblem({ parallax, isMoving = false }: HeroEnsoEmblemProps) {
+export function HeroEnsoEmblem() {
   return (
     <div className="relative mx-auto flex h-[300px] w-[300px] items-center justify-center sm:h-[400px] sm:w-[400px] lg:h-[460px] lg:w-[460px]">
       <div
         aria-hidden="true"
-        className={`sun-breathe absolute h-56 w-56 rounded-full bg-gradient-to-br from-vermilion-500/25 via-vermilion-400/10 to-transparent blur-2xl transition-opacity sm:h-72 sm:w-72 ${
-          isMoving ? 'opacity-100 duration-300' : 'opacity-45 duration-1000'
-        }`}
+        className="sun-breathe absolute h-56 w-56 rounded-full bg-gradient-to-br from-vermilion-500/25 via-vermilion-400/10 to-transparent blur-2xl sm:h-72 sm:w-72"
       />
 
       <svg
@@ -120,12 +113,7 @@ export function HeroEnsoEmblem({ parallax, isMoving = false }: HeroEnsoEmblemPro
         fill="none"
         role="img"
         aria-label="Rotating ink ensō circle over layered misty mountains and a rising vermilion sun"
-        className={`relative h-full w-full transition-all ease-out ${
-          isMoving ? 'opacity-100 duration-300' : 'opacity-90 duration-1000'
-        }`}
-        style={{
-          transform: `translate3d(${parallax.x * 10}px, ${parallax.y * 10}px, 0)`,
-        }}
+        className="relative h-full w-full"
       >
         {/* Rotating outer dotted ring */}
         <g className="enso-rotate">
@@ -179,13 +167,8 @@ export function HeroEnsoEmblem({ parallax, isMoving = false }: HeroEnsoEmblemPro
           transform="rotate(-124 200 200)"
         />
 
-        {/* Rising vermilion sun with deeper parallax */}
-        <g
-          style={{
-            transform: `translate3d(${parallax.x * 18}px, ${parallax.y * 18}px, 0)`,
-            transition: 'transform 0.35s ease-out',
-          }}
-        >
+        {/* Rising vermilion sun */}
+        <g>
           <circle cx="246" cy="140" r="42" fill="#D14B3A" fillOpacity="0.12" />
           <circle cx="246" cy="140" r="31" fill="#D14B3A" fillOpacity="0.92" />
         </g>

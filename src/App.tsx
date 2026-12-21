@@ -77,8 +77,6 @@ export function App() {
   const [activeSection, setActiveSection] = useState<SectionId>('home');
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
-  const [parallax, setParallax] = useState({ x: 0, y: 0 });
-  const [isPointerMoving, setIsPointerMoving] = useState(false);
 
   /* Scroll spy for the header nav */
   useEffect(() => {
@@ -95,44 +93,6 @@ export function App() {
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  /* Subtle pointer parallax for the hero ensō emblem */
-  useEffect(() => {
-    const finePointer = window.matchMedia('(pointer: fine)').matches;
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!finePointer || reducedMotion) return;
-
-    let frame = 0;
-    let idleTimer: number | undefined;
-    let nextX = 0;
-    let nextY = 0;
-
-    const onMove = (e: MouseEvent) => {
-      nextX = (e.clientX / window.innerWidth - 0.5) * 2;
-      nextY = (e.clientY / window.innerHeight - 0.5) * 2;
-      setIsPointerMoving(true);
-
-      if (idleTimer) window.clearTimeout(idleTimer);
-      idleTimer = window.setTimeout(() => {
-        setIsPointerMoving(false);
-        setParallax({ x: 0, y: 0 });
-      }, 240);
-
-      if (!frame) {
-        frame = window.requestAnimationFrame(() => {
-          setParallax({ x: nextX, y: nextY });
-          frame = 0;
-        });
-      }
-    };
-
-    window.addEventListener('mousemove', onMove, { passive: true });
-    return () => {
-      window.removeEventListener('mousemove', onMove);
-      if (frame) window.cancelAnimationFrame(frame);
-      if (idleTimer) window.clearTimeout(idleTimer);
-    };
   }, []);
 
   const handleCopyEmail = async () => {
@@ -276,7 +236,7 @@ export function App() {
                 墨と紙
               </span>
               <Reveal delay={200}>
-                <HeroEnsoEmblem parallax={parallax} isMoving={isPointerMoving} />
+                <HeroEnsoEmblem />
               </Reveal>
             </div>
           </div>
