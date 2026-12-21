@@ -432,3 +432,12 @@ dialog.project-dialog::backdrop {
     box-shadow: 0 18px 40px -14px rgba(200, 62, 55, 0.16);
   }
 }
+
+/* Reddish tint + white fade veil across the whole portfolio */
+.crimson-white-fade {
+  background-color: #faf8f5;
+  background-image:
+    radial-gradient(ellipse 80% 55% at 85% 5%, rgba(200, 62, 55, 0.095), rgba(255, 255, 255, 0.65) 55%, transparent 80%),
+    radial-gradient(ellipse 70% 50% at 10% 85%, rgba(176, 46, 40, 0.075), rgba(255, 255, 255, 0.5) 55%, transparent 80%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(250, 248, 245, 0.35) 50%, rgba(255, 255, 255, 0.75) 100%);
+}
