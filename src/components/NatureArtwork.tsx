@@ -4,19 +4,19 @@ import type { ProjectItem } from '../data/portfolioData';
 const FOREGROUND_PETALS = Array.from({ length: 14 }, (_, i) => ({
   id: `fg-${i}`,
   left: `${(i * 7.3 + 5) % 96}%`,
-  delay: `${-(i * 1.7)}s`,
-  duration: `${10 + (i % 5) * 2.2}s`,
+  delay: `${-(i * 2.4)}s`,
+  duration: `${22 + (i % 5) * 3.2}s`,
   size: i % 3 === 0 ? 11 : i % 3 === 1 ? 8 : 9,
-  opacity: 0.38 + (i % 4) * 0.1,
+  opacity: 0.24 + (i % 4) * 0.04,
 }));
 
 const BACKGROUND_PETALS = Array.from({ length: 12 }, (_, i) => ({
   id: `bg-${i}`,
   left: `${(i * 8.9 + 11) % 95}%`,
-  delay: `${-(i * 2.4)}s`,
-  duration: `${17 + (i % 4) * 3.5}s`,
+  delay: `${-(i * 3.2)}s`,
+  duration: `${30 + (i % 4) * 4.5}s`,
   size: 6,
-  opacity: 0.2,
+  opacity: 0.14,
 }));
 
 export function FloatingPetals() {

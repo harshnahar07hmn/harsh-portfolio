@@ -114,12 +114,12 @@ button:disabled {
 
 @media (prefers-reduced-motion: no-preference) {
   .washi-card-hover:hover {
-    transform: translateY(-6px) scale(1.012);
-    background-color: rgba(253, 232, 229, 0.92);
-    border-color: rgba(209, 75, 58, 0.55);
+    transform: translateY(-5px) scale(1.01);
+    background-color: rgba(253, 232, 229, 0.48);
+    border-color: rgba(209, 75, 58, 0.38);
     box-shadow:
-      0 1px 0 rgba(255, 255, 255, 0.85) inset,
-      0 26px 50px -20px rgba(209, 75, 58, 0.28);
+      0 1px 0 rgba(255, 255, 255, 0.75) inset,
+      0 22px 44px -22px rgba(209, 75, 58, 0.16);
   }
 }
 
@@ -204,14 +204,14 @@ button:disabled {
     transform: translate3d(0, 0, 0) rotate(0deg);
     opacity: 0;
   }
-  8% {
-    opacity: 1;
+  10% {
+    opacity: 0.32;
   }
   50% {
     transform: translate3d(46px, 55vh, 0) rotate(160deg);
   }
   88% {
-    opacity: 0.85;
+    opacity: 0.25;
   }
   100% {
     transform: translate3d(-28px, 118vh, 0) rotate(340deg);
@@ -442,9 +442,9 @@ dialog.project-dialog::backdrop {
 }
 
 .projects-zone:hover {
-  background-color: rgba(254, 242, 242, 0.65);
-  border-color: rgba(200, 62, 55, 0.28);
-  box-shadow: 0 24px 60px -24px rgba(200, 62, 55, 0.16);
+  background-color: rgba(254, 242, 242, 0.34);
+  border-color: rgba(200, 62, 55, 0.2);
+  box-shadow: 0 20px 50px -24px rgba(200, 62, 55, 0.11);
 }
 
 /* Reddish tint + white fade veil across the whole portfolio */
