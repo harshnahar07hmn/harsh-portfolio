@@ -114,11 +114,12 @@ button:disabled {
 
 @media (prefers-reduced-motion: no-preference) {
   .washi-card-hover:hover {
-    transform: translateY(-5px);
-    border-color: rgba(209, 75, 58, 0.35);
+    transform: translateY(-6px) scale(1.012);
+    background-color: rgba(253, 232, 229, 0.92);
+    border-color: rgba(209, 75, 58, 0.55);
     box-shadow:
-      0 1px 0 rgba(255, 255, 255, 0.7) inset,
-      0 28px 50px -30px rgba(28, 31, 36, 0.45);
+      0 1px 0 rgba(255, 255, 255, 0.85) inset,
+      0 26px 50px -20px rgba(209, 75, 58, 0.28);
   }
 }
 
@@ -429,10 +430,21 @@ dialog.project-dialog::backdrop {
 @media (prefers-reduced-motion: no-preference) {
   .pop-card:hover {
     transform: translateY(-5px) scale(1.015);
-    background-color: rgba(254, 242, 242, 0.95);
-    border-color: rgba(200, 62, 55, 0.55);
-    box-shadow: 0 20px 44px -12px rgba(200, 62, 55, 0.24);
+    background-color: #fde8e6;
+    border-color: rgba(200, 62, 55, 0.65);
+    box-shadow: 0 22px 46px -12px rgba(200, 62, 55, 0.28);
   }
+}
+
+/* Hover-reactive Selected Projects area */
+.projects-zone {
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.projects-zone:hover {
+  background-color: rgba(254, 242, 242, 0.65);
+  border-color: rgba(200, 62, 55, 0.28);
+  box-shadow: 0 24px 60px -24px rgba(200, 62, 55, 0.16);
 }
 
 /* Reddish tint + white fade veil across the whole portfolio */
