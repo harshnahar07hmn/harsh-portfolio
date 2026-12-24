@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Harsh Nahar — Resume</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      @page {
+        size: A4;
+        margin: 0.52in 0.62in;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+        color: #18181b;
+        background: #ffffff;
+        margin: 0;
+        padding: 0;
+        line-height: 1.46;
+        font-size: 9.7pt;
+        -webkit-font-smoothing: antialiased;
+      }
+      .page {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 30px 36px;
+      }
+      @media print {
+        .page {
+          padding: 0;
+          max-width: none;
+        }
+      }
+      header {
+        border-bottom: 1.5px solid #18181b;
+        padding-bottom: 11px;
+        margin-bottom: 16px;
+      }
+      h1 {
+        font-family: "Newsreader", Georgia, serif;
+        margin: 0;
+        font-size: 25pt;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        color: #09090b;
+        line-height: 1.05;
+      }
+      .contact {
+        margin-top: 7px;
+        font-size: 8.8pt;
+        color: #52525b;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 5px 8px;
+      }
+      .contact a {
+        color: #18181b;
+        text-decoration: none;
+        border-bottom: 1px solid #d4d4d8;
+      }
+      .dot {
+        color: #a1a1aa;
+      }
+      section {
+        margin-top: 16px;
+      }
+      h2 {
+        font-size: 8.3pt;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: #991b1b;
+        border-bottom: 1px solid #e4e4e7;
+        padding-bottom: 4px;
+        margin: 0 0 9px;
+      }
+      .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+      }
+      .entry {
+        margin-bottom: 12px;
+      }
+      .entry:last-child {
+        margin-bottom: 0;
+      }
+      .title {
+        font-weight: 700;
+        font-size: 10pt;
+        color: #09090b;
+      }
+      .inline-muted {
+        font-weight: 400;
+        font-size: 9pt;
+        color: #71717a;
+      }
+      .meta {
+        font-size: 8.8pt;
+        color: #52525b;
+        white-space: nowrap;
+      }
+      .meta a {
+        color: #991b1b;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .sub-line {
+        font-size: 9.3pt;
+        color: #52525b;
+        margin-top: 2px;
+      }
+      .skills-grid {
+        display: grid;
+        grid-template-columns: 145px 1fr;
+        gap: 5px 14px;
+        font-size: 9.3pt;
+      }
+      .skills-label {
+        font-weight: 600;
+        color: #18181b;
+      }
+      .skills-val {
+        color: #27272a;
+      }
+      ul {
+        margin: 4px 0 0 16px;
+        padding: 0;
+      }
+      li {
+        margin-bottom: 3px;
+        font-size: 9.3pt;
+        color: #27272a;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <h1>Harsh Nahar</h1>
+        <div class="contact">
+          <span>Bengaluru, India</span>
+          <span class="dot">·</span>
+          <span>8779270406</span>
+          <span class="dot">·</span>
+          <a href="mailto:harshnahar2607@gmail.com">harshnahar2607@gmail.com</a>
+          <span class="dot">·</span>
+          <a href="https://harsh-portfolio-eight-lemon.vercel.app/">Portfolio ↗</a>
+          <span class="dot">·</span>
+          <a href="https://github.com/harshnahar07hmn">GitHub ↗</a>
+          <span class="dot">·</span>
+          <a href="https://www.linkedin.com/in/harsh-nahar-42b531412/">LinkedIn ↗</a>
+        </div>
+      </header>
+
+      <section>
+        <h2>Education</h2>
+        <div class="row">
+          <span class="title">Newton School of Technology, Bengaluru</span>
+          <span class="meta">2026 – 2030</span>
+        </div>
+        <div class="sub-line">B.Tech in Computer Science &amp; Artificial Intelligence</div>
+      </section>
+
+      <section>
+        <h2>Experience &amp; Open Source</h2>
+
+        <div class="entry">
+          <div class="row">
+            <span class="title">
+              WorldQuant BRAIN <span class="inline-muted">— Research Consultant</span>
+            </span>
+            <span class="meta">2026 – Present</span>
+          </div>
+          <ul>
+            <li>Designed and simulated quantitative equity alphas across global markets using statistical and mathematical signals.</li>
+            <li>Iteratively tuned alpha expressions to optimize Sharpe ratio, fitness, and portfolio turnover constraints.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="row">
+            <span class="title">
+              Open Source Contributions <span class="inline-muted">— OpenAI-WebMCP, TheAlgorithms-JavaScript, our-dev-wall</span>
+            </span>
+            <span class="meta">2026</span>
+          </div>
+          <ul>
+            <li>Contributed application features, algorithmic implementations, and pull requests across collaborative repositories using structured Git/PR workflows.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>Projects</h2>
+
+        <div class="entry">
+          <div class="row">
+            <span class="title">
+              TraceLock
+              <span class="inline-muted">— React, TypeScript, SHA-256, RFC 8785, Quai Testnet</span>
+            </span>
+            <span class="meta">
+              <a href="https://trace-lock.vercel.app/">Live Demo ↗</a> · 2026
+            </span>
+          </div>
+          <ul>
+            <li>Engineered a tamper-evident audit-log platform using RFC 8785 canonicalization and forward-chained SHA-256 digests with WORM vault &amp; Quai Testnet anchoring.</li>
+            <li>Built a 7-step Interactive Forensic Demo Lab, Live Event Ingress Dispatcher, and real-time SubtleCrypto SHA-256 Scratchpad.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="row">
+            <span class="title">
+              Mock Interview Coach (WebMCP)
+              <span class="inline-muted">— Next.js 15, React 19, TypeScript, OpenAI SDK, Zustand</span>
+            </span>
+            <span class="meta">
+              <a href="https://github.com/harshnahar07hmn/OpenAI-WebMCP">GitHub ↗</a> · Sep 2026
+            </span>
+          </div>
+          <ul>
+            <li>Built an agent-native interview platform for the OpenAI WebMCP Challenge exposing 9 browser tools and a Promise-based <code>answerBridge</code>.</li>
+            <li>Implemented OpenAI API answer evaluation (0–10 scoring, strengths, gaps) with a deterministic offline rubric fallback.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="row">
+            <span class="title">
+              The Digital Detective
+              <span class="inline-muted">— Python, macOS CLI, Git, DNS &amp; Networking</span>
+            </span>
+            <span class="meta">
+              <a href="https://github.com/harshnahar07hmn/digital-detective-8419">GitHub ↗</a> · Nov 2026
+            </span>
+          </div>
+          <ul>
+            <li>Authored a 9-mission systems engineering suite covering OS process inspection (PIDs, file permissions), terminal pipelines, and shell flags.</li>
+            <li>Documented network-layer diagnostics across DNS resolution, packet switching, client-server HTTP flows, and Git branching workflows.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>Technical Skills</h2>
+        <div class="skills-grid">
+          <span class="skills-label">Languages</span>
+          <span class="skills-val">TypeScript, JavaScript, Python, HTML5, CSS3, Shell</span>
+
+          <span class="skills-label">Frameworks &amp; Web</span>
+          <span class="skills-val">React 19, Next.js 15, Tailwind CSS, Zustand, OpenAI SDK</span>
+
+          <span class="skills-label">Systems &amp; Tools</span>
+          <span class="skills-val">Git, GitHub, Vercel, SubtleCrypto (SHA-256), RFC 8785, macOS/Linux CLI</span>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

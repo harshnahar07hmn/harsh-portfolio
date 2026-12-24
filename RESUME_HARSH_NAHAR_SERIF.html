@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Harsh Nahar — Resume (Editorial Serif)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      @page {
+        size: A4;
+        margin: 0.55in 0.65in;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+        color: #1c1f24;
+        background: #ffffff;
+        margin: 0;
+        padding: 36px 24px;
+        line-height: 1.48;
+        font-size: 12.8px;
+      }
+      .page {
+        max-width: 740px;
+        margin: 0 auto;
+      }
+      header {
+        border-bottom: 1px solid #e5e0d8;
+        padding-bottom: 14px;
+        margin-bottom: 18px;
+      }
+      h1 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        margin: 0;
+        font-size: 32px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        line-height: 1;
+      }
+      h1 span {
+        color: #b53b2c;
+      }
+      .contact {
+        margin-top: 8px;
+        font-size: 12px;
+        color: #5a606a;
+      }
+      .contact a {
+        color: #1c1f24;
+        text-decoration: none;
+        border-bottom: 1px solid rgba(181, 59, 44, 0.35);
+      }
+      section {
+        margin-top: 18px;
+      }
+      h2 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 17px;
+        font-weight: 600;
+        color: #1c1f24;
+        border-bottom: 1px solid #efeae0;
+        padding-bottom: 3px;
+        margin: 0 0 10px;
+      }
+      h2 span {
+        color: #b53b2c;
+      }
+      .entry {
+        margin-bottom: 12px;
+      }
+      .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+      }
+      .title {
+        font-weight: 600;
+        font-size: 13.2px;
+      }
+      .meta {
+        font-size: 11.5px;
+        color: #6b727c;
+      }
+      .meta a {
+        color: #b53b2c;
+        text-decoration: none;
+      }
+      .sub {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-style: italic;
+        font-size: 14px;
+        color: #5a606a;
+      }
+      ul {
+        margin: 4px 0 0 16px;
+        padding: 0;
+      }
+      li {
+        margin-bottom: 3px;
+        color: #363b42;
+      }
+      .print-bar {
+        max-width: 740px;
+        margin: 0 auto 20px;
+        padding: 10px 14px;
+        background: #faf8f5;
+        border: 1px solid #e5e0d8;
+        border-radius: 6px;
+        font-size: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .print-btn {
+        background: #b53b2c;
+        color: #ffffff;
+        border: none;
+        padding: 6px 14px;
+        border-radius: 999px;
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 500;
+      }
+      @media print {
+        body {
+          padding: 0;
+        }
+        .no-print {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="print-bar no-print">
+      <span><strong>Option 2 (Editorial Serif — matches your portfolio)</strong> — Press <strong>Cmd + P</strong> → Save as PDF</span>
+      <button class="print-btn" onclick="window.print()">Save PDF</button>
+    </div>
+
+    <div class="page">
+      <header>
+        <h1>Harsh Nahar<span>.</span></h1>
+        <div class="contact">
+          Bengaluru, India · harshnahar2607@gmail.com ·
+          <a href="https://harsh-portfolio-eight-lemon.vercel.app/">Portfolio</a> ·
+          <a href="https://github.com/harshnahar07hmn">GitHub</a> ·
+          <a href="https://www.linkedin.com/in/harsh-nahar-42b531412/">LinkedIn</a>
+        </div>
+      </header>
+
+      <section>
+        <h2>Education<span>.</span></h2>
+        <div class="row">
+          <span class="title">Newton School of Technology, Bengaluru</span>
+          <span class="meta">Bengaluru, India</span>
+        </div>
+        <div class="sub">Bachelor of Technology (B.Tech) in Computer Science &amp; Artificial Intelligence</div>
+      </section>
+
+      <section>
+        <h2>Selected Projects<span>.</span></h2>
+
+        <div class="entry">
+          <div class="row">
+            <span class="title">TRACELOCK — Evidence Integrity &amp; Tamper-Evident Platform</span>
+            <span class="meta"><a href="https://trace-lock.vercel.app/">trace-lock.vercel.app</a></span>
+          </div>
+          <div class="sub">React, TypeScript, SubtleCrypto (SHA-256), RFC 8785, Quai Testnet, Tailwind CSS</div>
+          <ul>
+            <li>Built a cryptographic audit-log and network telemetry simulation platform that canonicalizes events (RFC 8785) and forward-chains SHA-256 digests for instant tamper detection.</li>
+            <li>Implemented a 7-step Interactive Forensic Demo Lab, Live Event Ingress Dispatcher, and real-time SubtleCrypto SHA-256 Scratchpad with WORM vault recovery.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="row">
+            <span class="title">Mock Interview Coach — OpenAI WebMCP Challenge</span>
+            <span class="meta"><a href="https://github.com/harshnahar07hmn/OpenAI-WebMCP">github.com/harshnahar07hmn/OpenAI-WebMCP</a></span>
+          </div>
+          <div class="sub">Next.js 15, React 19, TypeScript, OpenAI SDK, Zustand, Tailwind CSS</div>
+          <ul>
+            <li>Developed an agent-native interview platform exposing 9 structured WebMCP browser tools so AI agents drive interactive interview phases directly inside the web UI.</li>
+            <li>Built a Promise-based <code>answerBridge</code> for asynchronous submissions alongside OpenAI API evaluation routes and a deterministic offline rubric fallback.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="row">
+            <span class="title">The Digital Detective — Systems &amp; Networking Suite</span>
+            <span class="meta"><a href="https://github.com/harshnahar07hmn/digital-detective-8419">github.com/harshnahar07hmn/digital-detective-8419</a></span>
+          </div>
+          <div class="sub">Python 3, macOS CLI, Git &amp; GitHub, DNS &amp; Networking</div>
+          <ul>
+            <li>Authored a 9-mission systems repository covering OS process inspection (PIDs, file permissions), CLI pipelines, DNS diagnostics, and Git branching workflows.</li>
+            <li>Created a Python 3 CLI utility converting decimal integers into binary and hexadecimal representations.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>Technical Skills<span>.</span></h2>
+        <ul>
+          <li><strong>Languages &amp; Web:</strong> TypeScript, JavaScript, Python 3, React 19, Next.js 15, Tailwind CSS, Zustand</li>
+          <li><strong>Systems &amp; Tools:</strong> Git &amp; GitHub, Vercel, SubtleCrypto / SHA-256, RFC 8785, macOS/Linux CLI</li>
+          <li><strong>Focus Areas:</strong> Full-Stack Engineering, Open Source, Quantitative Research (WorldQuant BRAIN)</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Open Source &amp; Research<span>.</span></h2>
+        <ul>
+          <li>Contributed to open-source and team repositories including <code>OpenAI-WebMCP</code>, <code>TheAlgorithms-JavaScript</code>, and <code>our-dev-wall</code>.</li>
+          <li>Exploring systematic alpha modeling and quantitative finance concepts with WorldQuant BRAIN.</li>
+        </ul>
+      </section>
+    </div>
+  </body>
+</html>
