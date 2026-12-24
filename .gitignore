@@ -1,23 +1,5 @@
-# Old React/Vite build & source files (ignored; keeping standalone HTML)
-node_modules/
-dist/
-src/
-public/
-package.json
-package-lock.json
-vite.config.ts
-tailwind.config.js
-postcss.config.js
-tsconfig.json
-tsconfig.app.json
-tsconfig.node.json
-*.tsbuildinfo
-portfolio-single.html
-RESUME_HARSH_NAHAR.html
-RESUME_HARSH_NAHAR_SERIF.html
-GITHUB_PROFILE_README.md
-
-# OS & env
+node_modules
+dist
 .DS_Store
 *.local
 .env

@@ -1,0 +1,864 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <title>Harsh Nahar — CS &amp; AI Engineer</title>
+
+    <!-- Editorial Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ================================================================
+         1. DESIGN TOKENS & BASE
+         ================================================================ */
+      :root {
+        color-scheme: light;
+        --paper-50: #f7f4ee;
+        --paper-100: #efeae0;
+        --ink-950: #111318;
+        --ink-900: #1c1f24;
+        --ink-600: #4c525c;
+        --ink-400: #7a808a;
+        --vermilion: #d14b3a;
+        --vermilion-dark: #b53b2c;
+        --sage: #4a6b5d;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        accent-color: var(--vermilion);
+      }
+
+      body {
+        margin: 0;
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+        color: var(--ink-900);
+        background-color: var(--paper-50);
+        background-image:
+          radial-gradient(ellipse 75% 50% at 85% 0%, rgba(209, 75, 58, 0.11), transparent 60%),
+          radial-gradient(ellipse 65% 45% at 10% 65%, rgba(74, 107, 93, 0.08), transparent 65%),
+          radial-gradient(ellipse 60% 45% at 50% 100%, rgba(209, 75, 58, 0.07), transparent 70%);
+        line-height: 1.6;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        font-family: inherit;
+        cursor: pointer;
+      }
+
+      :where(a, button):focus-visible {
+        outline: 2px solid var(--vermilion);
+        outline-offset: 3px;
+      }
+
+      .container {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      .font-serif {
+        font-family: "Cormorant Garamond", Georgia, serif;
+      }
+
+      .font-mono {
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+      }
+
+      .dot-accent {
+        color: var(--vermilion);
+      }
+
+      /* ================================================================
+         2. ATMOSPHERIC BACKGROUND (CLOUDS & SLOW FALLING PETALS)
+         ================================================================ */
+      .petals-layer {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 20;
+        overflow: hidden;
+      }
+
+      .petal {
+        position: absolute;
+        top: -8vh;
+        background: var(--vermilion);
+        border-radius: 999px 0 999px 0;
+        animation: petalFall linear infinite;
+      }
+
+      @keyframes petalFall {
+        0% {
+          transform: translate3d(0, 0, 0) rotate(0deg);
+          opacity: 0;
+        }
+        10% {
+          opacity: 0.28;
+        }
+        88% {
+          opacity: 0.22;
+        }
+        100% {
+          transform: translate3d(45px, 115vh, 0) rotate(320deg);
+          opacity: 0;
+        }
+      }
+
+      /* ================================================================
+         3. HEADER & NAVIGATION
+         ================================================================ */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        border-bottom: 1px solid rgba(28, 31, 36, 0.08);
+        background: rgba(247, 244, 238, 0.84);
+        backdrop-filter: blur(10px);
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 24px;
+      }
+
+      .brand {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 26px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      .nav-link {
+        padding: 5px 12px;
+        border-radius: 999px;
+        color: var(--ink-600);
+        transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      }
+
+      .nav-link:hover {
+        color: var(--ink-900);
+        background: rgba(255, 255, 255, 0.65);
+        transform: translateY(-1px);
+      }
+
+      .nav-link.active {
+        color: var(--vermilion-dark);
+        background: rgba(209, 75, 58, 0.12);
+      }
+
+      /* ================================================================
+         4. HERO SECTION
+         ================================================================ */
+      .hero {
+        padding: 72px 0 84px;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 48px;
+        align-items: center;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.22em;
+        color: var(--vermilion-dark);
+      }
+
+      .eyebrow-line {
+        width: 28px;
+        height: 1px;
+        background: rgba(209, 75, 58, 0.6);
+      }
+
+      .hero-title {
+        margin: 14px 0 0;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: clamp(54px, 7vw, 88px);
+        font-weight: 600;
+        line-height: 0.96;
+        letter-spacing: -0.02em;
+      }
+
+      .hero-tagline {
+        margin: 18px 0 0;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-style: italic;
+        font-size: clamp(22px, 2.5vw, 30px);
+        line-height: 1.3;
+        color: var(--ink-600);
+        max-width: 560px;
+      }
+
+      .hero-desc {
+        margin: 16px 0 0;
+        color: var(--ink-600);
+        max-width: 540px;
+        font-size: 15px;
+      }
+
+      .btn-row {
+        margin-top: 30px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .btn-primary,
+      .btn-secondary,
+      .btn-vermilion {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 22px;
+        border-radius: 999px;
+        font-size: 14px;
+        font-weight: 500;
+        border: 1px solid transparent;
+        transition:
+          transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+          background-color 0.2s ease,
+          border-color 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      .btn-primary {
+        background: var(--ink-900);
+        color: var(--paper-50);
+      }
+
+      .btn-primary:hover {
+        background: var(--vermilion-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 22px -10px rgba(209, 75, 58, 0.45);
+      }
+
+      .btn-vermilion {
+        background: var(--vermilion);
+        color: var(--paper-50);
+      }
+
+      .btn-vermilion:hover {
+        background: var(--vermilion-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 22px -10px rgba(209, 75, 58, 0.45);
+      }
+
+      .btn-secondary {
+        background: rgba(255, 255, 255, 0.65);
+        color: var(--ink-900);
+        border-color: rgba(28, 31, 36, 0.18);
+      }
+
+      .btn-secondary:hover {
+        border-color: var(--vermilion);
+        color: var(--vermilion-dark);
+        transform: translateY(-2px);
+      }
+
+      .enso-wrap {
+        display: flex;
+        justify-content: center;
+      }
+
+      .enso-spin {
+        transform-origin: 200px 200px;
+        animation: spinSlow 45s linear infinite;
+      }
+
+      @keyframes spinSlow {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* ================================================================
+         5. SECTIONS, CARDS & HOVER POP
+         ================================================================ */
+      section {
+        padding: 76px 0;
+        border-top: 1px solid rgba(28, 31, 36, 0.08);
+      }
+
+      .section-title {
+        margin: 12px 0 0;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: clamp(36px, 4.5vw, 52px);
+        font-weight: 600;
+        line-height: 1.05;
+      }
+
+      .about-grid {
+        margin-top: 32px;
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        gap: 40px;
+      }
+
+      .meta-box {
+        border-left: 1px solid rgba(28, 31, 36, 0.12);
+        padding-left: 28px;
+      }
+
+      .meta-label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        color: var(--ink-400);
+      }
+
+      .cap-grid {
+        margin-top: 40px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+
+      .washi-card {
+        background: rgba(252, 250, 246, 0.78);
+        border: 1px solid rgba(28, 31, 36, 0.11);
+        border-radius: 20px;
+        padding: 26px;
+        transition:
+          transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+          background-color 0.25s ease,
+          border-color 0.25s ease,
+          box-shadow 0.25s ease;
+      }
+
+      .washi-card:hover {
+        transform: translateY(-5px) scale(1.01);
+        background: rgba(253, 232, 229, 0.48);
+        border-color: rgba(209, 75, 58, 0.38);
+        box-shadow: 0 20px 42px -20px rgba(209, 75, 58, 0.2);
+      }
+
+      /* Selected Projects Interactive Zone */
+      .projects-zone {
+        border-radius: 28px;
+        border: 1px solid rgba(209, 75, 58, 0.14);
+        background: rgba(247, 244, 238, 0.55);
+        padding: 36px;
+        transition: background-color 0.3s ease, border-color 0.3s ease;
+      }
+
+      .projects-zone:hover {
+        background: rgba(254, 242, 242, 0.35);
+        border-color: rgba(209, 75, 58, 0.25);
+      }
+
+      .projects-list {
+        margin-top: 32px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .project-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 24px;
+      }
+
+      .project-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 10px;
+        flex-shrink: 0;
+      }
+
+      .tags {
+        margin-top: 16px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .tag {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        padding: 4px 11px;
+        border-radius: 999px;
+        border: 1px solid rgba(28, 31, 36, 0.11);
+        background: rgba(247, 244, 238, 0.85);
+        color: var(--ink-600);
+      }
+
+      /* Scroll Reveal */
+      .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        transition: opacity 0.65s ease, transform 0.65s ease;
+      }
+
+      .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* ================================================================
+         6. FOOTER & MODAL DIALOG
+         ================================================================ */
+      .site-footer {
+        background: var(--ink-950);
+        color: var(--paper-50);
+        padding: 64px 24px;
+        text-align: center;
+      }
+
+      dialog.project-dialog {
+        margin: auto;
+        max-width: 640px;
+        width: calc(100% - 32px);
+        border: 1px solid rgba(28, 31, 36, 0.15);
+        border-radius: 20px;
+        background: var(--paper-50);
+        color: var(--ink-900);
+        padding: 32px;
+        box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.45);
+      }
+
+      dialog.project-dialog::backdrop {
+        background: rgba(17, 19, 24, 0.55);
+        backdrop-filter: blur(5px);
+      }
+
+      @media (max-width: 860px) {
+        .hero-grid,
+        .about-grid,
+        .cap-grid,
+        .project-row {
+          grid-template-columns: 1fr;
+          flex-direction: column;
+        }
+        .meta-box {
+          border-left: none;
+          border-top: 1px solid rgba(28, 31, 36, 0.12);
+          padding-left: 0;
+          padding-top: 20px;
+        }
+        .project-actions {
+          flex-direction: row;
+          align-items: center;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .petal,
+        .enso-spin {
+          animation: none;
+        }
+        .reveal {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Subtle Falling Petals (populated cleanly by JS below) -->
+    <div id="petals" class="petals-layer" aria-hidden="true"></div>
+
+    <!-- Sticky Minimalist Header -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#home" class="brand">Harsh<span class="dot-accent">.</span></a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#home" class="nav-link active" data-section="home">Home</a>
+          <a href="#about" class="nav-link" data-section="about">About</a>
+          <a href="#projects" class="nav-link" data-section="projects">Work</a>
+          <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- 1. HERO -->
+      <section id="home" class="hero" style="border-top: none">
+        <div class="container hero-grid">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-line"></span>
+              <span>B.Tech CS &amp; AI · Bengaluru</span>
+            </div>
+            <h1 class="hero-title">Harsh Nahar<span class="dot-accent">.</span></h1>
+            <p class="hero-tagline">
+              Designing reliable software systems, open-source tooling, and quantitative research—with clarity and restraint.
+            </p>
+            <p class="hero-desc">
+              Undergraduate at Newton School of Technology focused on practical full-stack applications, tamper-evident security architectures, and systematic alpha research at WorldQuant BRAIN.
+            </p>
+            <div class="btn-row">
+              <a href="#projects" class="btn-primary">Explore Selected Work →</a>
+              <a href="#about" class="btn-secondary">About Me ↓</a>
+            </div>
+          </div>
+
+          <!-- Minimalist Rotating Enso & Mountain Emblem -->
+          <div class="enso-wrap">
+            <svg viewBox="0 0 400 400" width="340" height="340" fill="none" role="img" aria-label="Minimalist ink circle and mountain horizon">
+              <g class="enso-spin">
+                <circle cx="200" cy="200" r="158" stroke="#1C1F24" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="6 10" />
+                <circle cx="200" cy="42" r="3" fill="#D14B3A" />
+              </g>
+              <circle cx="200" cy="200" r="136" stroke="#1C1F24" stroke-opacity="0.55" stroke-width="1.6" />
+              <circle cx="244" cy="146" r="34" fill="#D14B3A" fill-opacity="0.9" />
+              <path d="M68 248 Q128 190 178 226 T282 196 T338 248 Z" fill="#4A6B5D" fill-opacity="0.2" />
+              <path d="M56 256 L136 192 L192 234 L256 178 L344 256" stroke="#1C1F24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.8" />
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. ABOUT -->
+      <section id="about">
+        <div class="container reveal">
+          <div class="eyebrow">
+            <span class="eyebrow-line"></span>
+            <span>01 / About</span>
+          </div>
+          <h2 class="section-title">Background &amp; Focus<span class="dot-accent">.</span></h2>
+
+          <div class="about-grid">
+            <div style="color: var(--ink-600)">
+              <p style="margin-top: 0">
+                I'm Harsh Nahar, a B.Tech CS &amp; AI undergraduate at Newton School of Technology, Bengaluru—building practical full-stack software, contributing to open source, and researching quantitative equity alphas as a WorldQuant BRAIN Research Consultant.
+              </p>
+              <p>
+                Across hackathons and independent systems work, I gravitate toward projects where correctness matters—whether forward-chaining SHA-256 audit logs in TraceLock, wiring browser tool-calls in WebMCP, or inspecting OS &amp; network internals in Python.
+              </p>
+            </div>
+            <div class="meta-box">
+              <div class="meta-label">Education</div>
+              <div style="font-weight: 600; margin-top: 6px">B.Tech in CS &amp; AI (2026 – 2030)</div>
+              <div style="font-size: 14px; color: var(--ink-600)">Newton School of Technology, Bengaluru</div>
+
+              <div class="meta-label" style="margin-top: 22px">Core Interests</div>
+              <div style="font-size: 14px; color: var(--ink-600); margin-top: 6px">
+                Full-Stack Engineering · Security &amp; Integrity · Open Source · WorldQuant BRAIN
+              </div>
+            </div>
+          </div>
+
+          <div class="cap-grid">
+            <div class="washi-card">
+              <div class="font-mono" style="font-size: 11px; color: var(--vermilion-dark)">01 / ENGINEERING</div>
+              <h3 class="font-serif" style="font-size: 24px; margin: 8px 0">Full-Stack &amp; Agentic Web</h3>
+              <p style="font-size: 14px; color: var(--ink-600); margin: 0">
+                Responsive React, Next.js, and TypeScript interfaces wired to structured state and emerging agent protocols.
+              </p>
+            </div>
+            <div class="washi-card">
+              <div class="font-mono" style="font-size: 11px; color: var(--vermilion-dark)">02 / SYSTEMS</div>
+              <h3 class="font-serif" style="font-size: 24px; margin: 8px 0">Cryptographic &amp; OS Foundations</h3>
+              <p style="font-size: 14px; color: var(--ink-600); margin: 0">
+                Tamper-evident pipelines with SHA-256 hash chaining, RFC 8785, and Unix/networking diagnostics.
+              </p>
+            </div>
+            <div class="washi-card">
+              <div class="font-mono" style="font-size: 11px; color: var(--vermilion-dark)">03 / RESEARCH</div>
+              <h3 class="font-serif" style="font-size: 24px; margin: 8px 0">Open Source &amp; Quant</h3>
+              <p style="font-size: 14px; color: var(--ink-600); margin: 0">
+                Contributing to algorithmic repositories and designing equity alphas with WorldQuant BRAIN.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. SELECTED PROJECTS -->
+      <section id="projects">
+        <div class="container reveal">
+          <div class="projects-zone">
+            <div class="eyebrow">
+              <span class="eyebrow-line"></span>
+              <span>02 / Selected Work</span>
+            </div>
+            <h2 class="section-title">Projects<span class="dot-accent">.</span></h2>
+            <p class="font-serif" style="font-style: italic; font-size: 20px; color: var(--ink-600); margin: 8px 0 0">
+              A focused collection of shipped builds, hackathon platforms, and systems tooling.
+            </p>
+
+            <div class="projects-list">
+              <!-- Project 1: TraceLock -->
+              <article class="washi-card project-row">
+                <div>
+                  <div class="font-mono" style="font-size: 11px; color: var(--vermilion-dark)">01 / HACKATHON BUILD · LIVE SIMULATION</div>
+                  <h3 class="font-serif" style="font-size: 32px; margin: 6px 0 2px">TraceLock<span class="dot-accent">.</span></h3>
+                  <div class="font-serif" style="font-style: italic; font-size: 18px; color: var(--ink-600)">
+                    Digital Evidence Integrity &amp; Tamper-Evident Platform
+                  </div>
+                  <p style="font-size: 14.5px; color: var(--ink-600); max-width: 640px">
+                    Cryptographic audit-log and network telemetry platform that seals system events into a tamper-evident SHA-256 hash chain with WORM &amp; Quai Testnet anchoring.
+                  </p>
+                  <div class="tags">
+                    <span class="tag">React</span>
+                    <span class="tag">TypeScript</span>
+                    <span class="tag">SHA-256 / SubtleCrypto</span>
+                    <span class="tag">RFC 8785</span>
+                    <span class="tag">Quai Testnet</span>
+                  </div>
+                </div>
+                <div class="project-actions">
+                  <a href="https://trace-lock.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-vermilion">Live Demo ↗</a>
+                  <button type="button" class="btn-secondary" onclick="openProjectModal('tracelock')">Architecture Details</button>
+                </div>
+              </article>
+
+              <!-- Project 2: Mock Interview Coach (WebMCP) -->
+              <article class="washi-card project-row">
+                <div>
+                  <div class="font-mono" style="font-size: 11px; color: var(--vermilion-dark)">02 / OPENAI WEBMCP CHALLENGE · TEAM</div>
+                  <h3 class="font-serif" style="font-size: 32px; margin: 6px 0 2px">Mock Interview Coach (WebMCP)<span class="dot-accent">.</span></h3>
+                  <div class="font-serif" style="font-style: italic; font-size: 18px; color: var(--ink-600)">
+                    Agent-Native Interactive Interview Platform
+                  </div>
+                  <p style="font-size: 14.5px; color: var(--ink-600); max-width: 640px">
+                    Exposes 9 structured WebMCP browser tools and a Promise-based answerBridge so AI agents drive interactive interviews directly inside the page UI.
+                  </p>
+                  <div class="tags">
+                    <span class="tag">Next.js 15</span>
+                    <span class="tag">React 19</span>
+                    <span class="tag">TypeScript</span>
+                    <span class="tag">OpenAI SDK</span>
+                    <span class="tag">Zustand</span>
+                  </div>
+                </div>
+                <div class="project-actions">
+                  <a href="https://github.com/harshnahar07hmn/OpenAI-WebMCP" target="_blank" rel="noopener noreferrer" class="btn-secondary">GitHub ↗</a>
+                  <button type="button" class="btn-secondary" onclick="openProjectModal('webmcp')">Architecture Details</button>
+                </div>
+              </article>
+
+              <!-- Project 3: The Digital Detective -->
+              <article class="washi-card project-row">
+                <div>
+                  <div class="font-mono" style="font-size: 11px; color: var(--vermilion-dark)">03 / SYSTEMS &amp; PYTHON · OPEN SOURCE</div>
+                  <h3 class="font-serif" style="font-size: 32px; margin: 6px 0 2px">The Digital Detective<span class="dot-accent">.</span></h3>
+                  <div class="font-serif" style="font-style: italic; font-size: 18px; color: var(--ink-600)">
+                    Systems, CLI &amp; Networking Investigation Suite
+                  </div>
+                  <p style="font-size: 14.5px; color: var(--ink-600); max-width: 640px">
+                    9-mission systems engineering repository covering macOS Terminal forensics, OS process &amp; permission inspection, DNS diagnostics, and Git workflows.
+                  </p>
+                  <div class="tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">macOS CLI</span>
+                    <span class="tag">Git &amp; GitHub</span>
+                    <span class="tag">DNS &amp; Networking</span>
+                  </div>
+                </div>
+                <div class="project-actions">
+                  <a href="https://github.com/harshnahar07hmn/digital-detective-8419" target="_blank" rel="noopener noreferrer" class="btn-secondary">GitHub ↗</a>
+                  <button type="button" class="btn-secondary" onclick="openProjectModal('detective')">Architecture Details</button>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. CONTACT -->
+      <section id="contact">
+        <div class="container reveal">
+          <div class="eyebrow">
+            <span class="eyebrow-line"></span>
+            <span>03 / Contact</span>
+          </div>
+          <h2 class="section-title">Let's connect<span class="dot-accent">.</span></h2>
+          <p style="color: var(--ink-600); max-width: 520px; margin-top: 12px">
+            Open to software engineering internships, open-source collaborations, and quantitative research discussions.
+          </p>
+
+          <div class="btn-row">
+            <a href="mailto:harshnahar2607@gmail.com" class="btn-vermilion">harshnahar2607@gmail.com</a>
+            <button type="button" id="copy-btn" class="btn-secondary" onclick="copyEmail()">Copy Email</button>
+            <a href="https://github.com/harshnahar07hmn" target="_blank" rel="noopener noreferrer" class="btn-secondary">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/harsh-nahar-42b531412/" target="_blank" rel="noopener noreferrer" class="btn-secondary">LinkedIn ↗</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Twilight Footer -->
+    <footer class="site-footer">
+      <div class="font-serif" style="font-size: 32px; font-weight: 600">
+        Let's build something intelligent<span class="dot-accent">.</span>
+      </div>
+      <p class="font-mono" style="font-size: 12px; color: rgba(247, 244, 238, 0.55); margin-top: 14px">
+        © 2026 Harsh Nahar · Newton School of Technology, Bengaluru
+      </p>
+    </footer>
+
+    <!-- Native Accessible <dialog> for Architecture Details -->
+    <dialog id="project-dialog" class="project-dialog" aria-labelledby="modal-title">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; border-bottom: 1px solid rgba(28,31,36,0.1); padding-bottom: 14px">
+        <div>
+          <div id="modal-badge" class="font-mono" style="font-size: 11px; color: var(--vermilion-dark)"></div>
+          <h2 id="modal-title" class="font-serif" style="font-size: 32px; margin: 4px 0 0"></h2>
+        </div>
+        <button type="button" class="btn-secondary" style="padding: 6px 14px" onclick="closeProjectModal()">Close</button>
+      </div>
+      <div style="margin-top: 18px; font-size: 14.5px; color: var(--ink-600)">
+        <strong style="color: var(--ink-900); font-size: 12px; text-transform: uppercase">Problem</strong>
+        <p id="modal-problem" style="margin: 4px 0 14px"></p>
+        <strong style="color: var(--ink-900); font-size: 12px; text-transform: uppercase">Architecture</strong>
+        <p id="modal-arch" style="margin: 4px 0 0"></p>
+      </div>
+    </dialog>
+
+    <script>
+      /* 1. Generate 16 slow, low-opacity falling petals */
+      const petalsRoot = document.getElementById("petals");
+      for (let i = 0; i < 16; i++) {
+        const petal = document.createElement("span");
+        petal.className = "petal";
+        const size = i % 2 === 0 ? 10 : 7;
+        petal.style.left = ((i * 6.3 + 4) % 95) + "%";
+        petal.style.width = size + "px";
+        petal.style.height = size * 0.65 + "px";
+        petal.style.animationDuration = 22 + (i % 5) * 3.5 + "s";
+        petal.style.animationDelay = -(i * 2.1) + "s";
+        petalsRoot.appendChild(petal);
+      }
+
+      /* 2. Scroll Reveal using IntersectionObserver */
+      const revealEls = document.querySelectorAll(".reveal");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      revealEls.forEach((el) => observer.observe(el));
+
+      /* 3. Scroll Spy for Active Header Nav */
+      const navLinks = document.querySelectorAll(".nav-link");
+      const sectionIds = ["home", "about", "projects", "contact"];
+      window.addEventListener(
+        "scroll",
+        () => {
+          let current = "home";
+          for (let i = sectionIds.length - 1; i >= 0; i--) {
+            const sec = document.getElementById(sectionIds[i]);
+            if (sec && sec.getBoundingClientRect().top <= 220) {
+              current = sectionIds[i];
+              break;
+            }
+          }
+          navLinks.forEach((link) => {
+            link.classList.toggle("active", link.dataset.section === current);
+          });
+        },
+        { passive: true }
+      );
+
+      /* 4. Native <dialog> Modal for Project Architecture Details */
+      const PROJECT_DETAILS = {
+        tracelock: {
+          badge: "01 · HACKATHON BUILD",
+          title: "TraceLock.",
+          problem:
+            "Attackers with privileged access can silently alter or delete audit logs. TraceLock ensures cryptographic non-repudiation and instant tamper detection.",
+          arch:
+            "Canonicalizes system & NetFlow payloads via RFC 8785, forward-chains SHA-256 digests (Hᵢ = SHA-256(Rᵢ || Hᵢ₋₁)), and anchors 32-byte root commitments to Quai Orchard Testnet & WORM vault storage."
+        },
+        webmcp: {
+          badge: "02 · OPENAI WEBMCP CHALLENGE",
+          title: "Mock Interview Coach (WebMCP).",
+          problem:
+            "Traditional AI interviews trap users in linear chat threads. WebMCP lets an AI agent orchestrate structured UI state and scorecards natively.",
+          arch:
+            "Next.js 15 App Router & Zustand store wired to 9 registered WebMCP tools via a Promise-based answerBridge, backed by OpenAI API evaluation routes and a deterministic offline fallback."
+        },
+        detective: {
+          badge: "03 · SYSTEMS & NETWORKING",
+          title: "The Digital Detective.",
+          problem:
+            "Bridging high-level application development with low-level OS, filesystem, process, and network mechanics through reproducible missions.",
+          arch:
+            "Modular 9-mission workspace (mission-00 through mission-08) covering OS process IDs, file permissions, terminal pipelines, DNS resolution, and structured Git PR workflows."
+        }
+      };
+
+      const dialog = document.getElementById("project-dialog");
+      function openProjectModal(id) {
+        const item = PROJECT_DETAILS[id];
+        if (!item) return;
+        document.getElementById("modal-badge").textContent = item.badge;
+        document.getElementById("modal-title").textContent = item.title;
+        document.getElementById("modal-problem").textContent = item.problem;
+        document.getElementById("modal-arch").textContent = item.arch;
+        dialog.showModal();
+      }
+      function closeProjectModal() {
+        dialog.close();
+      }
+      dialog.addEventListener("click", (e) => {
+        if (e.target === dialog) closeProjectModal();
+      });
+
+      /* 5. Copy Email Helper */
+      async function copyEmail() {
+        const btn = document.getElementById("copy-btn");
+        try {
+          await navigator.clipboard.writeText("harshnahar2607@gmail.com");
+          btn.textContent = "Copied!";
+          setTimeout(() => (btn.textContent = "Copy Email"), 2000);
+        } catch {
+          window.location.href = "mailto:harshnahar2607@gmail.com";
+        }
+      }
+    </script>
+  </body>
+</html>
